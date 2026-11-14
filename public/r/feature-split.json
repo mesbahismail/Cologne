@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-split",
+  "title": "Feature Split",
+  "description": "Copy beside a device composition, plus <TiltedPhones> and <PhonePair> layouts.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@cologne/app-screens",
+    "@cologne/pill-button",
+    "@cologne/section-heading"
+  ],
+  "files": [
+    {
+      "path": "src/components/cologne/feature-split.tsx",
+      "content": "import Link from \"next/link\"\nimport { ChevronRight } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { AppPhone, type ScreenName } from \"@/components/cologne/app-screens\"\nimport { PillButton } from \"@/components/cologne/pill-button\"\nimport { SectionHeading } from \"@/components/cologne/section-heading\"\n\n/**\n * Two-column feature: copy on one side, device composition on the other.\n * Set `reverse` to put the media on the left (desktop). On mobile the media\n * always comes first, as in the design.\n */\nexport function FeatureSplit({\n  id,\n  eyebrow,\n  title,\n  description,\n  cta,\n  media,\n  reverse = false,\n  className,\n}: {\n  id?: string\n  eyebrow?: string\n  title: string\n  description?: string\n  cta?: { label: string; href: string }\n  media: React.ReactNode\n  reverse?: boolean\n  className?: string\n}) {\n  return (\n    <section id={id} className={cn(\"scroll-mt-20 overflow-x-clip py-20 sm:py-28\", className)}>\n      <div className=\"mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16\">\n        <div className={cn(\"order-2\", reverse ? \"lg:order-2 lg:pl-8\" : \"lg:order-1\")}>\n          <SectionHeading eyebrow={eyebrow} title={title} description={description} />\n          {cta ? (\n            <PillButton asChild className=\"mt-8\">\n              <Link href={cta.href}>\n                {cta.label}\n                <ChevronRight aria-hidden=\"true\" />\n              </Link>\n            </PillButton>\n          ) : null}\n        </div>\n        <div\n          className={cn(\n            \"order-1 flex justify-center\",\n            reverse ? \"lg:order-1\" : \"lg:order-2\"\n          )}\n        >\n          {media}\n        </div>\n      </div>\n    </section>\n  )\n}\n\n/** Two phones tilted in 3D, as in the \"designed for travelers\" section. */\nexport function TiltedPhones({\n  front = \"search\",\n  back = \"hotel\",\n}: {\n  front?: ScreenName\n  back?: ScreenName\n}) {\n  return (\n    <div className=\"relative h-[380px] w-full max-w-[520px] sm:h-[460px]\">\n      <div className=\"absolute top-0 right-[6%]\">\n        <AppPhone screen={back} frame=\"white\" hinge=\"left\" tiltX={18} tilt={-24} roll={12} delay={250} className=\"w-36 sm:w-52\" />\n      </div>\n      <div className=\"absolute bottom-0 left-[calc(50%-4.5rem)] sm:left-[8%]\">\n        <AppPhone screen={front} hinge=\"right\" tiltX={46} roll={-52} className=\"w-36 sm:w-56\" />\n      </div>\n    </div>\n  )\n}\n\n/** Two upright phones, offset vertically. */\nexport function PhonePair({\n  left = \"details\",\n  right = \"reviews\",\n}: {\n  left?: ScreenName\n  right?: ScreenName\n}) {\n  return (\n    <div className=\"flex items-start justify-center gap-5 sm:gap-8\">\n      <AppPhone screen={left} frame=\"white\" hinge=\"right\" tilt={22} tiltX={8} className=\"mt-12 w-40 sm:w-56\" />\n      <AppPhone screen={right} hinge=\"left\" tilt={-22} tiltX={8} delay={150} className=\"w-40 sm:w-56\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/cologne/feature-split.tsx"
+    }
+  ],
+  "categories": [
+    "features"
+  ],
+  "type": "registry:block"
+}

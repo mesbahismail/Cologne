@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle",
+  "title": "Theme Toggle",
+  "description": "Small floating light/dark switch for the bottom-right corner, plus the next-themes ThemeProvider to wrap your layout in.",
+  "dependencies": [
+    "next-themes",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/theme-provider.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ThemeProvider as NextThemesProvider } from \"next-themes\"\n\n/** Adds the `.dark` class to <html> based on the visitor's choice or system setting. */\nexport function ThemeProvider({\n  children,\n  ...props\n}: React.ComponentProps<typeof NextThemesProvider>) {\n  return <NextThemesProvider {...props}>{children}</NextThemesProvider>\n}\n",
+      "type": "registry:component",
+      "target": "components/theme-provider.tsx"
+    },
+    {
+      "path": "src/components/cologne/theme-toggle.tsx",
+      "content": "\"use client\"\n\nimport { Moon, Sun } from \"lucide-react\"\nimport { useTheme } from \"next-themes\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * Small round light/dark switch that floats in the bottom-right corner and\n * stays in place while the page scrolls. Needs `ThemeProvider` in the layout.\n */\nexport function ThemeToggle({ className }: { className?: string }) {\n  const { resolvedTheme, setTheme } = useTheme()\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => setTheme(resolvedTheme === \"dark\" ? \"light\" : \"dark\")}\n      className={cn(\n        \"fixed right-4 bottom-4 z-50 flex size-9 items-center justify-center rounded-full border border-border bg-card/80 text-foreground shadow-soft backdrop-blur-md transition-[background-color,transform] outline-none hover:bg-card active:scale-95 focus-visible:ring-3 focus-visible:ring-ring/50 sm:right-6 sm:bottom-6\",\n        className\n      )}\n    >\n      {/* Icons swap through the `dark:` variant, so the first paint is already right. */}\n      <Sun\n        aria-hidden=\"true\"\n        className=\"size-4 scale-100 rotate-0 transition-transform duration-300 dark:scale-0 dark:-rotate-90\"\n      />\n      <Moon\n        aria-hidden=\"true\"\n        className=\"absolute size-4 scale-0 rotate-90 transition-transform duration-300 dark:scale-100 dark:rotate-0\"\n      />\n      <span className=\"sr-only\">Toggle dark mode</span>\n    </button>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/cologne/theme-toggle.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

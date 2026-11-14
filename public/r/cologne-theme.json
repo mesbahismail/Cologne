@@ -1,0 +1,85 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cologne-theme",
+  "title": "Cologne Theme",
+  "description": "Brand tokens taken from the Cologne logo (teal #67D6C2 / #348576), a light-gray canvas, dark ink surfaces and the soft shadows used by every block.",
+  "cssVars": {
+    "theme": {
+      "color-brand": "var(--brand)",
+      "color-brand-deep": "var(--brand-deep)",
+      "color-brand-foreground": "var(--brand-foreground)",
+      "color-ink": "var(--ink)",
+      "color-ink-foreground": "var(--ink-foreground)"
+    },
+    "light": {
+      "radius": "0.75rem",
+      "brand": "#67d6c2",
+      "brand-deep": "#348576",
+      "brand-foreground": "#0f2f29",
+      "ink": "#232726",
+      "ink-foreground": "#f2f4f3",
+      "background": "#f3f4f4",
+      "foreground": "#1c2120",
+      "card": "#ffffff",
+      "card-foreground": "#1c2120",
+      "popover": "#ffffff",
+      "popover-foreground": "#1c2120",
+      "primary": "#2f7a6c",
+      "primary-foreground": "#ffffff",
+      "secondary": "#e6eeec",
+      "secondary-foreground": "#1c2120",
+      "muted": "#eaeceb",
+      "muted-foreground": "#5f6866",
+      "accent": "#e2f6f2",
+      "accent-foreground": "#1f5a4f",
+      "destructive": "#d14343",
+      "border": "#e1e5e4",
+      "input": "#d9dedd",
+      "ring": "#67d6c2",
+      "chart-1": "#67d6c2",
+      "chart-2": "#348576",
+      "chart-3": "#1f5a4f",
+      "chart-4": "#a7e9dd",
+      "chart-5": "#5f6866"
+    },
+    "dark": {
+      "brand": "#67d6c2",
+      "brand-deep": "#4fae9c",
+      "brand-foreground": "#0f2f29",
+      "ink": "#151817",
+      "ink-foreground": "#f2f4f3",
+      "background": "#111413",
+      "foreground": "#eef1f0",
+      "card": "#1a1e1d",
+      "card-foreground": "#eef1f0",
+      "popover": "#1a1e1d",
+      "popover-foreground": "#eef1f0",
+      "primary": "#67d6c2",
+      "primary-foreground": "#0f2f29",
+      "secondary": "#232827",
+      "secondary-foreground": "#eef1f0",
+      "muted": "#232827",
+      "muted-foreground": "#9aa4a1",
+      "accent": "#173a34",
+      "accent-foreground": "#c9f1e9",
+      "destructive": "#f07171",
+      "border": "rgb(255 255 255 / 10%)",
+      "input": "rgb(255 255 255 / 15%)",
+      "ring": "#67d6c2",
+      "chart-1": "#67d6c2",
+      "chart-2": "#4fae9c",
+      "chart-3": "#a7e9dd",
+      "chart-4": "#2f7a6c",
+      "chart-5": "#9aa4a1"
+    }
+  },
+  "css": {
+    "@utility shadow-soft": {
+      "box-shadow": "0 24px 48px -28px rgb(17 40 35 / 0.28), 0 2px 6px rgb(17 40 35 / 0.04)"
+    },
+    "@utility shadow-float": {
+      "box-shadow": "0 50px 80px -40px rgb(10 30 26 / 0.45), 0 12px 24px -12px rgb(10 30 26 / 0.2)"
+    }
+  },
+  "type": "registry:theme"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials",
+  "title": "Testimonials",
+  "description": "Three quote cards with overlapping avatars.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "card",
+    "@cologne/section-heading"
+  ],
+  "files": [
+    {
+      "path": "src/components/cologne/testimonials.tsx",
+      "content": "import { Star } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\"\nimport { Card, CardContent } from \"@/components/ui/card\"\nimport { SectionHeading } from \"@/components/cologne/section-heading\"\n\nexport type Testimonial = {\n  name: string\n  role: string\n  quote: string\n  /** Optional photo URL; falls back to initials. */\n  avatar?: string\n}\n\n/** Sample testimonials — replace with real, attributed quotes before launch. */\nconst defaultTestimonials: Testimonial[] = [\n  {\n    name: \"Anna Weber\",\n    role: \"Remote designer, 14 countries\",\n    quote:\n      \"I planned a three-week rail trip on the couch in one evening. The route view alone saved me hours of tabs.\",\n  },\n  {\n    name: \"Lucas Martin\",\n    role: \"Travel photographer\",\n    quote:\n      \"Cologne finds places I'd never have found on my own, and the reviews have been honest every single time.\",\n  },\n  {\n    name: \"Sofia Rossi\",\n    role: \"Organises the yearly friends' trip\",\n    quote:\n      \"Splitting the villa used to mean weeks of reminders. Now everyone pays their share before we even land.\",\n  },\n]\n\nconst avatarTints = [\"bg-brand/25\", \"bg-[#f5d3a3]\", \"bg-[#d9cdea]\"]\n\nexport function Testimonials({\n  eyebrow = \"Loved by travelers\",\n  title = \"Hear what our travelers say about Cologne\",\n  testimonials = defaultTestimonials,\n  className,\n}: {\n  eyebrow?: string\n  title?: string\n  testimonials?: Testimonial[]\n  className?: string\n}) {\n  return (\n    <section className={cn(\"bg-muted/60 py-20 sm:py-28\", className)}>\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6\">\n        <SectionHeading align=\"center\" eyebrow={eyebrow} title={title} />\n\n        <ul className=\"mt-20 grid gap-14 md:grid-cols-3 md:gap-6\">\n          {testimonials.map((t, i) => (\n            <li key={t.name}>\n              <Card className=\"relative h-full overflow-visible border-0 pt-12 text-center shadow-soft ring-0\">\n                <Avatar className=\"absolute -top-8 left-1/2 size-16 -translate-x-1/2 ring-4 ring-background\">\n                  {t.avatar ? <AvatarImage src={t.avatar} alt=\"\" /> : null}\n                  <AvatarFallback\n                    className={cn(\n                      \"text-sm font-semibold text-foreground\",\n                      avatarTints[i % avatarTints.length]\n                    )}\n                  >\n                    {initials(t.name)}\n                  </AvatarFallback>\n                </Avatar>\n                <CardContent className=\"flex h-full flex-col items-center gap-4\">\n                  <div>\n                    <p className=\"font-semibold\">{t.name}</p>\n                    <p className=\"text-xs text-muted-foreground\">{t.role}</p>\n                  </div>\n                  <div className=\"flex gap-0.5\" aria-label=\"5 out of 5 stars\" role=\"img\">\n                    {Array.from({ length: 5 }).map((_, s) => (\n                      <Star key={s} className=\"size-3.5 fill-brand text-brand\" aria-hidden=\"true\" />\n                    ))}\n                  </div>\n                  <blockquote className=\"text-sm leading-relaxed text-muted-foreground\">\n                    “{t.quote}”\n                  </blockquote>\n                </CardContent>\n              </Card>\n            </li>\n          ))}\n        </ul>\n      </div>\n    </section>\n  )\n}\n\nfunction initials(name: string) {\n  return name\n    .split(\" \")\n    .map((part) => part[0])\n    .join(\"\")\n    .slice(0, 2)\n    .toUpperCase()\n}\n",
+      "type": "registry:component",
+      "target": "components/cologne/testimonials.tsx"
+    }
+  ],
+  "categories": [
+    "social-proof"
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,773 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "cologne",
+  "homepage": "https://example.com",
+  "items": [
+    {
+      "name": "cologne-theme",
+      "type": "registry:theme",
+      "title": "Cologne Theme",
+      "description": "Brand tokens taken from the Cologne logo (teal #67D6C2 / #348576), a light-gray canvas, dark ink surfaces and the soft shadows used by every block.",
+      "cssVars": {
+        "theme": {
+          "color-brand": "var(--brand)",
+          "color-brand-deep": "var(--brand-deep)",
+          "color-brand-foreground": "var(--brand-foreground)",
+          "color-ink": "var(--ink)",
+          "color-ink-foreground": "var(--ink-foreground)"
+        },
+        "light": {
+          "radius": "0.75rem",
+          "brand": "#67d6c2",
+          "brand-deep": "#348576",
+          "brand-foreground": "#0f2f29",
+          "ink": "#232726",
+          "ink-foreground": "#f2f4f3",
+          "background": "#f3f4f4",
+          "foreground": "#1c2120",
+          "card": "#ffffff",
+          "card-foreground": "#1c2120",
+          "popover": "#ffffff",
+          "popover-foreground": "#1c2120",
+          "primary": "#2f7a6c",
+          "primary-foreground": "#ffffff",
+          "secondary": "#e6eeec",
+          "secondary-foreground": "#1c2120",
+          "muted": "#eaeceb",
+          "muted-foreground": "#5f6866",
+          "accent": "#e2f6f2",
+          "accent-foreground": "#1f5a4f",
+          "destructive": "#d14343",
+          "border": "#e1e5e4",
+          "input": "#d9dedd",
+          "ring": "#67d6c2",
+          "chart-1": "#67d6c2",
+          "chart-2": "#348576",
+          "chart-3": "#1f5a4f",
+          "chart-4": "#a7e9dd",
+          "chart-5": "#5f6866"
+        },
+        "dark": {
+          "brand": "#67d6c2",
+          "brand-deep": "#4fae9c",
+          "brand-foreground": "#0f2f29",
+          "ink": "#151817",
+          "ink-foreground": "#f2f4f3",
+          "background": "#111413",
+          "foreground": "#eef1f0",
+          "card": "#1a1e1d",
+          "card-foreground": "#eef1f0",
+          "popover": "#1a1e1d",
+          "popover-foreground": "#eef1f0",
+          "primary": "#67d6c2",
+          "primary-foreground": "#0f2f29",
+          "secondary": "#232827",
+          "secondary-foreground": "#eef1f0",
+          "muted": "#232827",
+          "muted-foreground": "#9aa4a1",
+          "accent": "#173a34",
+          "accent-foreground": "#c9f1e9",
+          "destructive": "#f07171",
+          "border": "rgb(255 255 255 / 10%)",
+          "input": "rgb(255 255 255 / 15%)",
+          "ring": "#67d6c2",
+          "chart-1": "#67d6c2",
+          "chart-2": "#4fae9c",
+          "chart-3": "#a7e9dd",
+          "chart-4": "#2f7a6c",
+          "chart-5": "#9aa4a1"
+        }
+      },
+      "css": {
+        "@utility shadow-soft": {
+          "box-shadow": "0 24px 48px -28px rgb(17 40 35 / 0.28), 0 2px 6px rgb(17 40 35 / 0.04)"
+        },
+        "@utility shadow-float": {
+          "box-shadow": "0 50px 80px -40px rgb(10 30 26 / 0.45), 0 12px 24px -12px rgb(10 30 26 / 0.2)"
+        }
+      }
+    },
+    {
+      "name": "site-config",
+      "type": "registry:lib",
+      "title": "Site Config",
+      "description": "Name, navigation, App Store link, contact details and socials shared by every block.",
+      "files": [
+        {
+          "path": "src/lib/site.ts",
+          "type": "registry:lib",
+          "target": "lib/site.ts"
+        }
+      ]
+    },
+    {
+      "name": "press-data",
+      "type": "registry:lib",
+      "title": "Press Data",
+      "description": "Sample press / blog posts and date helpers used by the press grid and article page.",
+      "registryDependencies": [
+        "@cologne/scenery"
+      ],
+      "files": [
+        {
+          "path": "src/lib/press.ts",
+          "type": "registry:lib",
+          "target": "lib/press.ts"
+        }
+      ]
+    },
+    {
+      "name": "screenshots",
+      "type": "registry:lib",
+      "title": "Screenshots",
+      "description": "Map of real app screenshots in /public/screens. Ships empty, so mockups show the coded screens until you add yours.",
+      "files": [
+        {
+          "path": "registry/screenshots.ts",
+          "type": "registry:lib",
+          "target": "lib/screenshots.ts"
+        }
+      ]
+    },
+    {
+      "name": "logo",
+      "type": "registry:component",
+      "title": "Logo",
+      "description": "Cologne mark, wordmark and iOS-style app icon tile.",
+      "files": [
+        {
+          "path": "src/components/cologne/logo.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pill-button",
+      "type": "registry:component",
+      "title": "Pill Button",
+      "description": "Rounded brand button built on the shadcn/ui Button (outline, light, glass, solid).",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/pill-button.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/pill-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-store-button",
+      "type": "registry:component",
+      "title": "App Store Button",
+      "description": "Primary iOS download call to action with the Apple logo, linked to siteConfig.appStoreUrl.",
+      "registryDependencies": [
+        "@cologne/pill-button",
+        "@cologne/site-config",
+        "@cologne/social-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/app-store-button.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/app-store-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-heading",
+      "type": "registry:component",
+      "title": "Section Heading",
+      "description": "Eyebrow, title, description and the short teal rule used under centered titles.",
+      "files": [
+        {
+          "path": "src/components/cologne/section-heading.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/section-heading.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-icons",
+      "type": "registry:component",
+      "title": "Social Icons",
+      "description": "Inline Apple, X, Instagram and Facebook glyphs.",
+      "files": [
+        {
+          "path": "src/components/cologne/social-icons.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/social-icons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:component",
+      "title": "Theme Toggle",
+      "description": "Small floating light/dark switch for the bottom-right corner, plus the next-themes ThemeProvider to wrap your layout in.",
+      "dependencies": [
+        "next-themes",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/theme-provider.tsx"
+        },
+        {
+          "path": "src/components/cologne/theme-toggle.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/theme-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scenery",
+      "type": "registry:component",
+      "title": "Scenery",
+      "description": "Dependency-free SVG landscapes (<Scenery>) and resort scenes (<ResortScene>) used as photo placeholders.",
+      "files": [
+        {
+          "path": "src/components/cologne/scenery.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/scenery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-3d",
+      "type": "registry:component",
+      "title": "Phone 3D",
+      "description": "Real iPhone 17 Pro model (GLB) with a screenshot on its screen, recolored black, white, graphite or mint. All phones share one WebGL canvas. Needs the model at public/models/iphone-17-pro.glb.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber",
+        "@react-three/drei"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/phone-3d.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/phone-3d.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-mockup",
+      "type": "registry:component",
+      "title": "Phone Mockup",
+      "description": "iPhone mockup with book-style open and scroll page-turn motion: a 3D model when given a screenshot, a CSS clay phone (any React screen) otherwise or without WebGL.",
+      "registryDependencies": [
+        "@cologne/phone-3d"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/phone-mockup.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/phone-mockup.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-screens",
+      "type": "registry:component",
+      "title": "App Screens",
+      "description": "Seven hotel app screens (welcome, browse, search, filters, hotel, details, reviews) plus <AppPhone>. Screenshots mapped in lib/screenshots.ts replace the coded screens.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@cologne/logo",
+        "@cologne/phone-mockup",
+        "@cologne/scenery",
+        "@cologne/screenshots",
+        "@cologne/site-config"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/app-screens.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/app-screens.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-header",
+      "type": "registry:block",
+      "title": "Site Header",
+      "description": "Sticky header with overlay (over a hero) and solid variants, desktop nav and a full-screen mobile menu.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "sheet",
+        "@cologne/logo",
+        "@cologne/pill-button",
+        "@cologne/site-config",
+        "@cologne/social-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/site-header.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/site-header.tsx"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:block",
+      "title": "Site Footer",
+      "description": "Dark four-column footer with links, contact details and socials.",
+      "registryDependencies": [
+        "separator",
+        "@cologne/logo",
+        "@cologne/social-icons",
+        "@cologne/site-config"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/site-footer.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/site-footer.tsx"
+        }
+      ],
+      "categories": [
+        "footer"
+      ]
+    },
+    {
+      "name": "hero",
+      "type": "registry:block",
+      "title": "Hero",
+      "description": "Full-height hero with photo or illustration background, two phones, app icon and App Store CTA.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@cologne/app-screens",
+        "@cologne/app-store-button",
+        "@cologne/logo",
+        "@cologne/pill-button",
+        "@cologne/scenery",
+        "@cologne/section-heading",
+        "@cologne/site-config"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/hero.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/hero.tsx"
+        }
+      ],
+      "categories": [
+        "hero"
+      ]
+    },
+    {
+      "name": "feature-split",
+      "type": "registry:block",
+      "title": "Feature Split",
+      "description": "Copy beside a device composition, plus <TiltedPhones> and <PhonePair> layouts.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@cologne/app-screens",
+        "@cologne/pill-button",
+        "@cologne/section-heading"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/feature-split.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/feature-split.tsx"
+        }
+      ],
+      "categories": [
+        "features"
+      ]
+    },
+    {
+      "name": "feature-showcase",
+      "type": "registry:block",
+      "title": "Feature Showcase",
+      "description": "A phone in the middle with four features around it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@cologne/app-screens",
+        "@cologne/section-heading"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/feature-showcase.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/feature-showcase.tsx"
+        }
+      ],
+      "categories": [
+        "features"
+      ]
+    },
+    {
+      "name": "video-banner",
+      "type": "registry:block",
+      "title": "Video Banner",
+      "description": "Wide rounded banner with a play button linking to the promo video.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@cologne/scenery",
+        "@cologne/site-config"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/video-banner.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/video-banner.tsx"
+        }
+      ],
+      "categories": [
+        "media"
+      ]
+    },
+    {
+      "name": "logo-cloud",
+      "type": "registry:block",
+      "title": "Logo Cloud",
+      "description": "Dark \"As featured in\" strip with placeholder wordmarks.",
+      "files": [
+        {
+          "path": "src/components/cologne/logo-cloud.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/logo-cloud.tsx"
+        }
+      ],
+      "categories": [
+        "social-proof"
+      ]
+    },
+    {
+      "name": "screen-gallery",
+      "type": "registry:block",
+      "title": "Screen Gallery",
+      "description": "Full-bleed carousel of app screens.",
+      "registryDependencies": [
+        "carousel",
+        "@cologne/app-screens",
+        "@cologne/section-heading"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/screen-gallery.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/screen-gallery.tsx"
+        }
+      ],
+      "categories": [
+        "media"
+      ]
+    },
+    {
+      "name": "testimonials",
+      "type": "registry:block",
+      "title": "Testimonials",
+      "description": "Three quote cards with overlapping avatars.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "card",
+        "@cologne/section-heading"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/testimonials.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/testimonials.tsx"
+        }
+      ],
+      "categories": [
+        "social-proof"
+      ]
+    },
+    {
+      "name": "cta",
+      "type": "registry:block",
+      "title": "Call to Action",
+      "description": "Night-sky download banner with App Store button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@cologne/app-store-button",
+        "@cologne/pill-button",
+        "@cologne/scenery",
+        "@cologne/section-heading"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/cta.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/cta.tsx"
+        }
+      ],
+      "categories": [
+        "cta"
+      ]
+    },
+    {
+      "name": "press-grid",
+      "type": "registry:block",
+      "title": "Press Grid",
+      "description": "Grid of press / blog cards with a \"View all\" link.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "card",
+        "@cologne/pill-button",
+        "@cologne/scenery",
+        "@cologne/section-heading",
+        "@cologne/press-data"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/press-grid.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/press-grid.tsx"
+        }
+      ],
+      "categories": [
+        "blog"
+      ]
+    },
+    {
+      "name": "newsletter",
+      "type": "registry:block",
+      "title": "Newsletter",
+      "description": "Email sign-up with success and error states; pass onSubscribe to connect a provider.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "label",
+        "@cologne/pill-button",
+        "@cologne/section-heading"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/newsletter.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/newsletter.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:block",
+      "title": "FAQ",
+      "description": "Accordion of question cards with a contact link.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "accordion",
+        "@cologne/pill-button",
+        "@cologne/section-heading"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/faq.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/faq.tsx"
+        }
+      ],
+      "categories": [
+        "faq"
+      ]
+    },
+    {
+      "name": "contact-form",
+      "type": "registry:block",
+      "title": "Contact Form",
+      "description": "Name, email, subject and message form; pass onSend to deliver messages.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "label",
+        "textarea",
+        "@cologne/pill-button",
+        "@cologne/section-heading",
+        "@cologne/site-config"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/contact-form.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/contact-form.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "how-it-works",
+      "type": "registry:block",
+      "title": "How It Works",
+      "description": "Four numbered steps joined by a dashed line.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@cologne/section-heading"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/how-it-works.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/how-it-works.tsx"
+        }
+      ],
+      "categories": [
+        "features"
+      ]
+    },
+    {
+      "name": "page-hero",
+      "type": "registry:block",
+      "title": "Page Hero",
+      "description": "Compact photo or illustration banner for inner pages.",
+      "registryDependencies": [
+        "@cologne/scenery",
+        "@cologne/section-heading"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/page-hero.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/page-hero.tsx"
+        }
+      ],
+      "categories": [
+        "hero"
+      ]
+    },
+    {
+      "name": "legal-page",
+      "type": "registry:block",
+      "title": "Legal Page",
+      "description": "Header, long-form card and footer for privacy and terms pages.",
+      "registryDependencies": [
+        "@cologne/site-header",
+        "@cologne/site-footer"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/legal-page.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/legal-page.tsx"
+        }
+      ],
+      "categories": [
+        "page"
+      ]
+    },
+    {
+      "name": "cologne",
+      "type": "registry:block",
+      "title": "Cologne Template",
+      "description": "The complete Cologne site: theme, every block and all pages (home, how it works, press, article, FAQ, contact, privacy, terms). The home and how-it-works pages expect a photo at public/images/hero.jpg \u2014 remove the image prop to use the illustration instead. App screenshots go in public/screens and lib/screenshots.ts.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@cologne/cologne-theme",
+        "@cologne/theme-toggle",
+        "@cologne/site-header",
+        "@cologne/site-footer",
+        "@cologne/hero",
+        "@cologne/feature-split",
+        "@cologne/feature-showcase",
+        "@cologne/video-banner",
+        "@cologne/logo-cloud",
+        "@cologne/screen-gallery",
+        "@cologne/testimonials",
+        "@cologne/cta",
+        "@cologne/press-grid",
+        "@cologne/newsletter",
+        "@cologne/faq",
+        "@cologne/contact-form",
+        "@cologne/how-it-works",
+        "@cologne/page-hero",
+        "@cologne/legal-page"
+      ],
+      "files": [
+        {
+          "path": "src/app/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "src/app/how-it-works/page.tsx",
+          "type": "registry:page",
+          "target": "app/how-it-works/page.tsx"
+        },
+        {
+          "path": "src/app/press/page.tsx",
+          "type": "registry:page",
+          "target": "app/press/page.tsx"
+        },
+        {
+          "path": "src/app/press/[slug]/page.tsx",
+          "type": "registry:page",
+          "target": "app/press/[slug]/page.tsx"
+        },
+        {
+          "path": "src/app/faq/page.tsx",
+          "type": "registry:page",
+          "target": "app/faq/page.tsx"
+        },
+        {
+          "path": "src/app/contact/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact/page.tsx"
+        },
+        {
+          "path": "src/app/privacy/page.tsx",
+          "type": "registry:page",
+          "target": "app/privacy/page.tsx"
+        },
+        {
+          "path": "src/app/terms/page.tsx",
+          "type": "registry:page",
+          "target": "app/terms/page.tsx"
+        }
+      ],
+      "categories": [
+        "template"
+      ]
+    }
+  ]
+}

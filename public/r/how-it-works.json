@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "how-it-works",
+  "title": "How It Works",
+  "description": "Four numbered steps joined by a dashed line.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@cologne/section-heading"
+  ],
+  "files": [
+    {
+      "path": "src/components/cologne/how-it-works.tsx",
+      "content": "import { Download, Route, Search, Wallet, type LucideIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { SectionHeading } from \"@/components/cologne/section-heading\"\n\nexport type Step = { icon: LucideIcon; title: string; description: string }\n\nconst defaultSteps: Step[] = [\n  {\n    icon: Download,\n    title: \"Install it\",\n    description: \"Get Cologne free from the App Store on your iPhone and sign in with your email.\",\n  },\n  {\n    icon: Search,\n    title: \"Find a stay\",\n    description: \"Filter by dates, budget and style, and save the places you like to a trip.\",\n  },\n  {\n    icon: Route,\n    title: \"Plan the route\",\n    description: \"Cologne combines trains, flights and transit into the fastest door-to-door plan.\",\n  },\n  {\n    icon: Wallet,\n    title: \"Book & split\",\n    description: \"Book in a few taps and share the cost with friends — everyone pays their part.\",\n  },\n]\n\n/** Numbered steps with connecting line (horizontal on desktop). */\nexport function HowItWorks({\n  eyebrow = \"Four simple steps\",\n  title = \"From idea to boarding pass\",\n  description,\n  steps = defaultSteps,\n  className,\n}: {\n  eyebrow?: string\n  title?: string\n  description?: string\n  steps?: Step[]\n  className?: string\n}) {\n  return (\n    <section className={cn(\"py-20 sm:py-24\", className)}>\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6\">\n        <SectionHeading align=\"center\" eyebrow={eyebrow} title={title} description={description} />\n\n        <ol className=\"relative mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8\">\n          <span\n            aria-hidden=\"true\"\n            className=\"absolute top-8 right-[12.5%] left-[12.5%] hidden border-t-2 border-dashed border-brand/40 lg:block\"\n          />\n          {steps.map((step, i) => {\n            const Icon = step.icon\n            return (\n              <li key={step.title} className=\"relative flex flex-col items-center text-center\">\n                <span className=\"relative flex size-16 items-center justify-center rounded-full bg-card text-primary shadow-soft ring-1 ring-brand/30\">\n                  <Icon className=\"size-6\" aria-hidden=\"true\" />\n                  <span className=\"absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground\">\n                    {i + 1}\n                  </span>\n                </span>\n                <h3 className=\"mt-6 font-semibold\">{step.title}</h3>\n                <p className=\"mt-2 max-w-60 text-sm leading-relaxed text-muted-foreground\">\n                  {step.description}\n                </p>\n              </li>\n            )\n          })}\n        </ol>\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/cologne/how-it-works.tsx"
+    }
+  ],
+  "categories": [
+    "features"
+  ],
+  "type": "registry:block"
+}

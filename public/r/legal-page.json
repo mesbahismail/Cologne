@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "legal-page",
+  "title": "Legal Page",
+  "description": "Header, long-form card and footer for privacy and terms pages.",
+  "registryDependencies": [
+    "@cologne/site-header",
+    "@cologne/site-footer"
+  ],
+  "files": [
+    {
+      "path": "src/components/cologne/legal-page.tsx",
+      "content": "import { SiteFooter } from \"@/components/cologne/site-footer\"\nimport { SiteHeader } from \"@/components/cologne/site-header\"\n\n/**\n * Simple long-form layout for legal pages.\n * The template ships placeholder text only — have your own policies\n * written or reviewed before you publish.\n */\nexport function LegalPage({\n  title,\n  updated,\n  sections,\n}: {\n  title: string\n  /** ISO date of the last update. */\n  updated: string\n  sections: { heading: string; body: string }[]\n}) {\n  return (\n    <>\n      <SiteHeader />\n      <main className=\"mx-auto max-w-3xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16\">\n        <h1 className=\"font-heading text-4xl font-semibold tracking-tight\">{title}</h1>\n        <p className=\"mt-3 text-sm text-muted-foreground\">\n          Last updated{\" \"}\n          <time dateTime={updated}>\n            {new Date(`${updated}T00:00:00Z`).toLocaleDateString(\"en-US\", {\n              day: \"numeric\",\n              month: \"long\",\n              year: \"numeric\",\n              timeZone: \"UTC\",\n            })}\n          </time>\n        </p>\n        <div className=\"mt-10 flex flex-col gap-8 rounded-2xl bg-card p-6 shadow-soft sm:p-10\">\n          {sections.map((section) => (\n            <section key={section.heading}>\n              <h2 className=\"text-lg font-semibold\">{section.heading}</h2>\n              <p className=\"mt-2 leading-relaxed text-muted-foreground\">{section.body}</p>\n            </section>\n          ))}\n        </div>\n      </main>\n      <SiteFooter />\n    </>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/cologne/legal-page.tsx"
+    }
+  ],
+  "categories": [
+    "page"
+  ],
+  "type": "registry:block"
+}

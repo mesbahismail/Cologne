@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-heading",
+  "title": "Section Heading",
+  "description": "Eyebrow, title, description and the short teal rule used under centered titles.",
+  "files": [
+    {
+      "path": "src/components/cologne/section-heading.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\n/**\n * Eyebrow + title + optional description, with the short teal rule the\n * design places under centered titles.\n */\nexport function SectionHeading({\n  eyebrow,\n  title,\n  description,\n  align = \"left\",\n  tone = \"default\",\n  rule = align === \"center\",\n  as: Heading = \"h2\",\n  className,\n}: {\n  eyebrow?: React.ReactNode\n  title: React.ReactNode\n  description?: React.ReactNode\n  align?: \"left\" | \"center\"\n  tone?: \"default\" | \"inverted\"\n  rule?: boolean\n  as?: \"h1\" | \"h2\" | \"h3\"\n  className?: string\n}) {\n  const centered = align === \"center\"\n  const inverted = tone === \"inverted\"\n\n  return (\n    <div\n      className={cn(\n        \"flex flex-col gap-4\",\n        centered && \"mx-auto max-w-2xl items-center text-center\",\n        className\n      )}\n    >\n      {eyebrow ? <Eyebrow tone={tone}>{eyebrow}</Eyebrow> : null}\n      <Heading\n        className={cn(\n          \"font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl\",\n          inverted ? \"text-white\" : \"text-foreground\"\n        )}\n      >\n        {title}\n      </Heading>\n      {rule ? (\n        <span aria-hidden=\"true\" className=\"h-0.5 w-10 rounded-full bg-brand\" />\n      ) : null}\n      {description ? (\n        <p\n          className={cn(\n            \"max-w-xl text-[15px] leading-relaxed text-pretty\",\n            inverted ? \"text-white/75\" : \"text-muted-foreground\"\n          )}\n        >\n          {description}\n        </p>\n      ) : null}\n    </div>\n  )\n}\n\nexport function Eyebrow({\n  children,\n  tone = \"default\",\n  className,\n}: {\n  children: React.ReactNode\n  tone?: \"default\" | \"inverted\"\n  className?: string\n}) {\n  return (\n    <p\n      className={cn(\n        \"text-xs font-semibold tracking-[0.2em] uppercase\",\n        tone === \"inverted\" ? \"text-brand\" : \"text-primary\",\n        className\n      )}\n    >\n      {children}\n    </p>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/cologne/section-heading.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

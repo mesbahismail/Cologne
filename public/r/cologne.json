@@ -1,0 +1,84 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cologne",
+  "title": "Cologne Template",
+  "description": "The complete Cologne site: theme, every block and all pages (home, how it works, press, article, FAQ, contact, privacy, terms). The home and how-it-works pages expect a photo at public/images/hero.jpg — remove the image prop to use the illustration instead. App screenshots go in public/screens and lib/screenshots.ts.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@cologne/cologne-theme",
+    "@cologne/theme-toggle",
+    "@cologne/site-header",
+    "@cologne/site-footer",
+    "@cologne/hero",
+    "@cologne/feature-split",
+    "@cologne/feature-showcase",
+    "@cologne/video-banner",
+    "@cologne/logo-cloud",
+    "@cologne/screen-gallery",
+    "@cologne/testimonials",
+    "@cologne/cta",
+    "@cologne/press-grid",
+    "@cologne/newsletter",
+    "@cologne/faq",
+    "@cologne/contact-form",
+    "@cologne/how-it-works",
+    "@cologne/page-hero",
+    "@cologne/legal-page"
+  ],
+  "files": [
+    {
+      "path": "src/app/page.tsx",
+      "content": "import { Cta } from \"@/components/cologne/cta\"\nimport { FeatureShowcase } from \"@/components/cologne/feature-showcase\"\nimport {\n  FeatureSplit,\n  PhonePair,\n  TiltedPhones,\n} from \"@/components/cologne/feature-split\"\nimport { Hero } from \"@/components/cologne/hero\"\nimport { LogoCloud } from \"@/components/cologne/logo-cloud\"\nimport { Newsletter } from \"@/components/cologne/newsletter\"\nimport { PressGrid } from \"@/components/cologne/press-grid\"\nimport { ScreenGallery } from \"@/components/cologne/screen-gallery\"\nimport { SiteFooter } from \"@/components/cologne/site-footer\"\nimport { SiteHeader } from \"@/components/cologne/site-header\"\nimport { Testimonials } from \"@/components/cologne/testimonials\"\nimport { VideoBanner } from \"@/components/cologne/video-banner\"\n\nexport default function HomePage() {\n  return (\n    <>\n      <SiteHeader variant=\"overlay\" />\n      <main>\n        <Hero image=\"/images/hero.jpg\" />\n\n        <FeatureSplit\n          id=\"features\"\n          eyebrow=\"Built for the road\"\n          title=\"An app specially designed for travelers\"\n          description=\"Cologne keeps stays, routes and shared costs together, so you spend less time planning and more time going places.\"\n          cta={{ label: \"How it works\", href: \"/how-it-works\" }}\n          media={<TiltedPhones front=\"search\" back=\"hotel\" />}\n        />\n\n        <FeatureSplit\n          reverse\n          eyebrow=\"Stays you'll love\"\n          title=\"Find the right place anywhere you go\"\n          description=\"Hand-picked hotels, apartments and hostels with honest reviews, live prices and the fastest route to get there.\"\n          cta={{ label: \"Read more\", href: \"/press/fastest-route-between-cities\" }}\n          media={<PhonePair left=\"details\" right=\"reviews\" />}\n          className=\"pt-0 sm:pt-0\"\n        />\n\n        <VideoBanner />\n\n        <FeatureShowcase />\n\n        <LogoCloud />\n\n        <ScreenGallery />\n\n        <Testimonials />\n\n        <Cta />\n\n        <PressGrid limit={3} />\n\n        <Newsletter />\n      </main>\n      <SiteFooter />\n    </>\n  )\n}\n",
+      "type": "registry:page",
+      "target": "app/page.tsx"
+    },
+    {
+      "path": "src/app/how-it-works/page.tsx",
+      "content": "import type { Metadata } from \"next\"\nimport { Camera, Gauge, MessageSquareText, ShieldCheck } from \"lucide-react\"\n\nimport { Cta } from \"@/components/cologne/cta\"\nimport { FeatureShowcase } from \"@/components/cologne/feature-showcase\"\nimport { HowItWorks } from \"@/components/cologne/how-it-works\"\nimport { LogoCloud } from \"@/components/cologne/logo-cloud\"\nimport { Newsletter } from \"@/components/cologne/newsletter\"\nimport { PageHero } from \"@/components/cologne/page-hero\"\nimport { SiteFooter } from \"@/components/cologne/site-footer\"\nimport { SiteHeader } from \"@/components/cologne/site-header\"\nimport { Testimonials } from \"@/components/cologne/testimonials\"\n\nexport const metadata: Metadata = {\n  title: \"How it works\",\n  description: \"Install Cologne, find a stay, plan the route and split the bill — in four steps.\",\n}\n\nexport default function HowItWorksPage() {\n  return (\n    <>\n      <SiteHeader variant=\"overlay\" />\n      <main>\n        <PageHero\n          eyebrow=\"How it works\"\n          title=\"Plan the whole trip in one app\"\n          description=\"From the first idea to the last receipt, Cologne keeps every part of your trip in one place.\"\n          image=\"/images/hero.jpg\"\n        />\n\n        <HowItWorks />\n\n        <FeatureShowcase\n          className=\"bg-muted/60\"\n          eyebrow=\"Honest reviews\"\n          title=\"Reviews from real guests. Beautifully simple.\"\n          screen=\"reviews\"\n          features={[\n            {\n              icon: ShieldCheck,\n              title: \"Verified stays\",\n              description: \"Only guests who actually stayed can leave a review. No paid placements.\",\n            },\n            {\n              icon: Gauge,\n              title: \"Scores that add up\",\n              description: \"Every review comes with a clear score, so you can compare stays at a glance.\",\n            },\n            {\n              icon: Camera,\n              title: \"Guest photos\",\n              description: \"See the pool, the room and the view the way guests saw them.\",\n            },\n            {\n              icon: MessageSquareText,\n              title: \"Short and useful\",\n              description: \"Reviews are kept short, so you get the gist in seconds.\",\n            },\n          ]}\n        />\n\n        <Testimonials className=\"bg-transparent\" />\n\n        <LogoCloud />\n\n        <Cta secondary={{ label: \"Read the FAQ\", href: \"/faq\" }} />\n\n        <Newsletter />\n      </main>\n      <SiteFooter />\n    </>\n  )\n}\n",
+      "type": "registry:page",
+      "target": "app/how-it-works/page.tsx"
+    },
+    {
+      "path": "src/app/press/page.tsx",
+      "content": "import type { Metadata } from \"next\"\n\nimport { Newsletter } from \"@/components/cologne/newsletter\"\nimport { PressGrid } from \"@/components/cologne/press-grid\"\nimport { SiteFooter } from \"@/components/cologne/site-footer\"\nimport { SiteHeader } from \"@/components/cologne/site-header\"\n\nexport const metadata: Metadata = {\n  title: \"The Press\",\n  description: \"News, stories and travel ideas from the Cologne team.\",\n}\n\nexport default function PressPage() {\n  return (\n    <>\n      <SiteHeader />\n      <main>\n        <PressGrid\n          headingAs=\"h1\"\n          description=\"News, stories and travel ideas from the Cologne team.\"\n          showAllLink={false}\n          className=\"pt-12 sm:pt-16\"\n        />\n        <Newsletter />\n      </main>\n      <SiteFooter />\n    </>\n  )\n}\n",
+      "type": "registry:page",
+      "target": "app/press/page.tsx"
+    },
+    {
+      "path": "src/app/press/[slug]/page.tsx",
+      "content": "import type { Metadata } from \"next\"\nimport Link from \"next/link\"\nimport { notFound } from \"next/navigation\"\nimport { ChevronLeft } from \"lucide-react\"\n\nimport { formatPostDate, getPressPost, pressPosts } from \"@/lib/press\"\nimport { AppStoreButton } from \"@/components/cologne/app-store-button\"\nimport { Newsletter } from \"@/components/cologne/newsletter\"\nimport { PressCard } from \"@/components/cologne/press-grid\"\nimport { Scenery } from \"@/components/cologne/scenery\"\nimport { SiteFooter } from \"@/components/cologne/site-footer\"\nimport { SiteHeader } from \"@/components/cologne/site-header\"\n\ntype Props = { params: Promise<{ slug: string }> }\n\nexport function generateStaticParams() {\n  return pressPosts.map((post) => ({ slug: post.slug }))\n}\n\nexport async function generateMetadata({ params }: Props): Promise<Metadata> {\n  const post = getPressPost((await params).slug)\n  if (!post) return {}\n  return { title: post.title, description: post.excerpt }\n}\n\nexport default async function PressPostPage({ params }: Props) {\n  const post = getPressPost((await params).slug)\n  if (!post) notFound()\n\n  const related = pressPosts.filter((p) => p.slug !== post.slug).slice(0, 3)\n\n  return (\n    <>\n      <SiteHeader />\n      <main>\n        <article className=\"mx-auto max-w-3xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16\">\n          <Link\n            href=\"/press\"\n            className=\"inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground\"\n          >\n            <ChevronLeft className=\"size-4\" aria-hidden=\"true\" />\n            The Press\n          </Link>\n          <time\n            dateTime={post.date}\n            className=\"mt-8 block text-xs font-semibold tracking-[0.15em] text-primary uppercase\"\n          >\n            {formatPostDate(post.date)}\n          </time>\n          <h1 className=\"mt-3 font-heading text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl\">\n            {post.title}\n          </h1>\n          <p className=\"mt-4 text-lg leading-relaxed text-muted-foreground\">{post.excerpt}</p>\n\n          <Scenery variant={post.scene} className=\"mt-10 aspect-[16/9] rounded-2xl shadow-soft\" />\n\n          <div className=\"mt-10 flex flex-col gap-6 text-base leading-relaxed text-foreground/85\">\n            {post.body.map((paragraph) => (\n              <p key={paragraph}>{paragraph}</p>\n            ))}\n          </div>\n\n          <div className=\"mt-12 flex flex-col items-start gap-4 rounded-2xl bg-card p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between\">\n            <p className=\"font-semibold\">Try Cologne on your iPhone</p>\n            <AppStoreButton tone=\"solid\" size=\"sm\" />\n          </div>\n        </article>\n\n        <section className=\"border-t py-20\">\n          <div className=\"mx-auto max-w-6xl px-4 sm:px-6\">\n            <h2 className=\"text-center font-heading text-2xl font-semibold tracking-tight\">\n              More from the press\n            </h2>\n            <ul className=\"mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3\">\n              {related.map((p) => (\n                <li key={p.slug}>\n                  <PressCard post={p} />\n                </li>\n              ))}\n            </ul>\n          </div>\n        </section>\n\n        <Newsletter />\n      </main>\n      <SiteFooter />\n    </>\n  )\n}\n",
+      "type": "registry:page",
+      "target": "app/press/[slug]/page.tsx"
+    },
+    {
+      "path": "src/app/faq/page.tsx",
+      "content": "import type { Metadata } from \"next\"\n\nimport { Faq } from \"@/components/cologne/faq\"\nimport { Newsletter } from \"@/components/cologne/newsletter\"\nimport { SiteFooter } from \"@/components/cologne/site-footer\"\nimport { SiteHeader } from \"@/components/cologne/site-header\"\n\nexport const metadata: Metadata = {\n  title: \"FAQ & Support\",\n  description: \"Answers to common questions about the Cologne iPhone app.\",\n}\n\nexport default function FaqPage() {\n  return (\n    <>\n      <SiteHeader />\n      <main>\n        <Faq headingAs=\"h1\" className=\"pt-12 sm:pt-16\" />\n        <Newsletter />\n      </main>\n      <SiteFooter />\n    </>\n  )\n}\n",
+      "type": "registry:page",
+      "target": "app/faq/page.tsx"
+    },
+    {
+      "path": "src/app/contact/page.tsx",
+      "content": "import type { Metadata } from \"next\"\n\nimport { ContactForm } from \"@/components/cologne/contact-form\"\nimport { Newsletter } from \"@/components/cologne/newsletter\"\nimport { SiteFooter } from \"@/components/cologne/site-footer\"\nimport { SiteHeader } from \"@/components/cologne/site-header\"\n\nexport const metadata: Metadata = {\n  title: \"Contact\",\n  description: \"Get in touch with the Cologne team.\",\n}\n\nexport default function ContactPage() {\n  return (\n    <>\n      <SiteHeader />\n      <main>\n        <ContactForm className=\"pt-12 sm:pt-16\" />\n        <Newsletter />\n      </main>\n      <SiteFooter />\n    </>\n  )\n}\n",
+      "type": "registry:page",
+      "target": "app/contact/page.tsx"
+    },
+    {
+      "path": "src/app/privacy/page.tsx",
+      "content": "import type { Metadata } from \"next\"\n\nimport { LegalPage } from \"@/components/cologne/legal-page\"\n\nexport const metadata: Metadata = { title: \"Privacy Policy\" }\n\n// Placeholder copy. Replace with your own privacy policy before launch.\nexport default function PrivacyPage() {\n  return (\n    <LegalPage\n      title=\"Privacy Policy\"\n      updated=\"2026-11-01\"\n      sections={[\n        {\n          heading: \"Placeholder\",\n          body: \"This page is part of the Cologne template. Replace this text with your own privacy policy, written for your company, your app and the regions you operate in.\",\n        },\n        {\n          heading: \"What to cover\",\n          body: \"Typically: what data the app and website collect, why, how long it is kept, who it is shared with, and how people can access or delete their data.\",\n        },\n        {\n          heading: \"App Store privacy details\",\n          body: \"Make sure this policy matches the privacy details you declare in App Store Connect for your iPhone app.\",\n        },\n      ]}\n    />\n  )\n}\n",
+      "type": "registry:page",
+      "target": "app/privacy/page.tsx"
+    },
+    {
+      "path": "src/app/terms/page.tsx",
+      "content": "import type { Metadata } from \"next\"\n\nimport { LegalPage } from \"@/components/cologne/legal-page\"\n\nexport const metadata: Metadata = { title: \"Terms & Conditions\" }\n\n// Placeholder copy. Replace with your own terms before launch.\nexport default function TermsPage() {\n  return (\n    <LegalPage\n      title=\"Terms & Conditions\"\n      updated=\"2026-11-01\"\n      sections={[\n        {\n          heading: \"Placeholder\",\n          body: \"This page is part of the Cologne template. Replace this text with the terms that govern your app and website.\",\n        },\n        {\n          heading: \"What to cover\",\n          body: \"Typically: who may use the service, account rules, payments and refunds, bookings made through third parties, liability, and how disputes are handled.\",\n        },\n      ]}\n    />\n  )\n}\n",
+      "type": "registry:page",
+      "target": "app/terms/page.tsx"
+    }
+  ],
+  "categories": [
+    "template"
+  ],
+  "type": "registry:block"
+}

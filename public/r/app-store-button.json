@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-store-button",
+  "title": "App Store Button",
+  "description": "Primary iOS download call to action with the Apple logo, linked to siteConfig.appStoreUrl.",
+  "registryDependencies": [
+    "@cologne/pill-button",
+    "@cologne/site-config",
+    "@cologne/social-icons"
+  ],
+  "files": [
+    {
+      "path": "src/components/cologne/app-store-button.tsx",
+      "content": "import { siteConfig } from \"@/lib/site\"\nimport { PillButton } from \"@/components/cologne/pill-button\"\nimport { AppleIcon } from \"@/components/cologne/social-icons\"\n\n/**\n * Primary download call to action. Cologne ships on iPhone only, so there is\n * exactly one store.\n *\n * Note: Apple's marketing guidelines restrict third-party use of the Apple\n * logo. Before launch, consider the official \"Download on the App Store\"\n * badge from https://tools.applemarketingtools.com rendered as an <Image>.\n */\nexport function AppStoreButton({\n  tone = \"light\",\n  size = \"default\",\n  label = \"Download on the App Store\",\n  className,\n}: {\n  tone?: \"light\" | \"outline\" | \"solid\" | \"glass\"\n  size?: \"sm\" | \"default\" | \"lg\"\n  label?: string\n  className?: string\n}) {\n  return (\n    <PillButton asChild tone={tone} size={size} className={className}>\n      <a href={siteConfig.appStoreUrl} target=\"_blank\" rel=\"noopener noreferrer\">\n        <AppleIcon className=\"size-[1.15em] -translate-y-px\" />\n        {label}\n      </a>\n    </PillButton>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/cologne/app-store-button.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

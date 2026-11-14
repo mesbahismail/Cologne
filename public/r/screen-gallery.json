@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "screen-gallery",
+  "title": "Screen Gallery",
+  "description": "Full-bleed carousel of app screens.",
+  "registryDependencies": [
+    "carousel",
+    "@cologne/app-screens",
+    "@cologne/section-heading"
+  ],
+  "files": [
+    {
+      "path": "src/components/cologne/screen-gallery.tsx",
+      "content": "import {\n  AppPhone,\n  screenNames,\n  type ScreenName,\n} from \"@/components/cologne/app-screens\"\nimport { SectionHeading } from \"@/components/cologne/section-heading\"\nimport {\n  Carousel,\n  CarouselContent,\n  CarouselItem,\n  CarouselNext,\n  CarouselPrevious,\n} from \"@/components/ui/carousel\"\n\n/** \"Screen by screen\" carousel of app screens. */\nexport function ScreenGallery({\n  eyebrow = \"Inside the app\",\n  title = \"Cologne. Screen by screen.\",\n  description = \"Every screen is designed for one-handed use on the go.\",\n  screens = screenNames,\n}: {\n  eyebrow?: string\n  title?: string\n  description?: string\n  screens?: ScreenName[]\n}) {\n  return (\n    <section className=\"overflow-x-clip py-20 sm:py-28\">\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6\">\n        <SectionHeading\n          align=\"center\"\n          eyebrow={eyebrow}\n          title={title}\n          description={description}\n        />\n      </div>\n\n      {/* Full-bleed so phones (and their shadows) run off the screen edges. */}\n      <Carousel\n        opts={{ align: \"center\", loop: true }}\n        className=\"mt-8 [&_[data-slot=carousel-content]]:overflow-x-clip [&_[data-slot=carousel-content]]:overflow-y-visible\"\n        aria-label=\"App screens\"\n      >\n        <CarouselContent className=\"-ml-6 pt-8 pb-24\">\n          {screens.map((screen, i) => (\n            <CarouselItem\n              key={screen}\n              className=\"basis-[64%] pl-6 sm:basis-[36%] md:basis-[28%] lg:basis-[22%] xl:basis-[19%]\"\n            >\n              {/* Pages fan open one after another, like flipping through a book. */}\n              <AppPhone\n                screen={screen}\n                frame={i % 2 ? \"white\" : \"black\"}\n                delay={i * 120}\n                tilt={-16}\n                tiltX={6}\n                className=\"mx-auto w-full max-w-[250px]\"\n              />\n            </CarouselItem>\n          ))}\n        </CarouselContent>\n        <div className=\"-mt-12 flex justify-center gap-3\">\n          <CarouselPrevious className=\"static size-10 translate-y-0 border-brand bg-transparent hover:bg-brand/10\" />\n          <CarouselNext className=\"static size-10 translate-y-0 border-brand bg-transparent hover:bg-brand/10\" />\n        </div>\n      </Carousel>\n    </section>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/cologne/screen-gallery.tsx"
+    }
+  ],
+  "categories": [
+    "media"
+  ],
+  "type": "registry:block"
+}

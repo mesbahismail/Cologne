@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-showcase",
+  "title": "Feature Showcase",
+  "description": "A phone in the middle with four features around it.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@cologne/app-screens",
+    "@cologne/section-heading"
+  ],
+  "files": [
+    {
+      "path": "src/components/cologne/feature-showcase.tsx",
+      "content": "import {\n  MapPin,\n  ShieldCheck,\n  SlidersHorizontal,\n  Sparkles,\n  type LucideIcon,\n} from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { AppPhone, type ScreenName } from \"@/components/cologne/app-screens\"\nimport { SectionHeading } from \"@/components/cologne/section-heading\"\n\nexport type ShowcaseFeature = {\n  icon: LucideIcon\n  title: string\n  description: string\n}\n\nconst defaultFeatures: ShowcaseFeature[] = [\n  {\n    icon: SlidersHorizontal,\n    title: \"Smart filters\",\n    description:\n      \"Narrow thousands of stays down to the few that fit your dates, budget and style.\",\n  },\n  {\n    icon: ShieldCheck,\n    title: \"Verified reviews\",\n    description:\n      \"Every rating comes from a guest who actually stayed there. No paid placements.\",\n  },\n  {\n    icon: Sparkles,\n    title: \"Picks for you\",\n    description:\n      \"Cologne learns what you like and brings the places you'll want to book to the top.\",\n  },\n  {\n    icon: MapPin,\n    title: \"Easy navigation\",\n    description:\n      \"See every stay on the map, with walking times to the things you came to see.\",\n  },\n]\n\n/**\n * A phone in the middle with four features around it\n * (two on each side on desktop, stacked on mobile).\n */\nexport function FeatureShowcase({\n  id,\n  eyebrow = \"Smart hotel search\",\n  title = \"Hotel browsing is now not just easier, but more fun.\",\n  description,\n  screen = \"filters\",\n  features = defaultFeatures,\n  className,\n}: {\n  id?: string\n  eyebrow?: string\n  title?: string\n  description?: string\n  screen?: ScreenName\n  features?: ShowcaseFeature[]\n  className?: string\n}) {\n  const left = features.slice(0, 2)\n  const right = features.slice(2, 4)\n\n  return (\n    <section id={id} className={cn(\"scroll-mt-20 py-20 sm:py-28\", className)}>\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6\">\n        <SectionHeading\n          align=\"center\"\n          eyebrow={eyebrow}\n          title={title}\n          description={description}\n        />\n\n        <div className=\"mt-16 grid items-center gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-10\">\n          <div className=\"flex justify-center lg:order-2\">\n            <AppPhone screen={screen} frame=\"white\" tilt={-20} tiltX={6} className=\"w-56 sm:w-64\" />\n          </div>\n          <ul className=\"grid gap-10 sm:grid-cols-2 lg:order-1 lg:grid-cols-1 lg:gap-16\">\n            {left.map((feature) => (\n              <FeatureItem key={feature.title} feature={feature} side=\"left\" />\n            ))}\n          </ul>\n          <ul className=\"grid gap-10 sm:grid-cols-2 lg:order-3 lg:grid-cols-1 lg:gap-16\">\n            {right.map((feature) => (\n              <FeatureItem key={feature.title} feature={feature} side=\"right\" />\n            ))}\n          </ul>\n        </div>\n      </div>\n    </section>\n  )\n}\n\nfunction FeatureItem({\n  feature,\n  side,\n}: {\n  feature: ShowcaseFeature\n  side: \"left\" | \"right\"\n}) {\n  const Icon = feature.icon\n  return (\n    <li\n      className={cn(\n        \"flex gap-4\",\n        side === \"left\" && \"lg:flex-row-reverse lg:text-right\"\n      )}\n    >\n      <span className=\"flex size-12 shrink-0 items-center justify-center rounded-full bg-card text-primary shadow-soft ring-1 ring-brand/30\">\n        <Icon className=\"size-5\" aria-hidden=\"true\" />\n      </span>\n      <div>\n        <h3 className=\"font-semibold text-foreground\">{feature.title}</h3>\n        <p className=\"mt-2 text-sm leading-relaxed text-muted-foreground\">\n          {feature.description}\n        </p>\n      </div>\n    </li>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/cologne/feature-showcase.tsx"
+    }
+  ],
+  "categories": [
+    "features"
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta",
+  "title": "Call to Action",
+  "description": "Night-sky download banner with App Store button.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@cologne/app-store-button",
+    "@cologne/pill-button",
+    "@cologne/scenery",
+    "@cologne/section-heading"
+  ],
+  "files": [
+    {
+      "path": "src/components/cologne/cta.tsx",
+      "content": "import Link from \"next/link\"\nimport { ChevronRight } from \"lucide-react\"\n\nimport { AppStoreButton } from \"@/components/cologne/app-store-button\"\nimport { PillButton } from \"@/components/cologne/pill-button\"\nimport { Scenery, type SceneryVariant } from \"@/components/cologne/scenery\"\nimport { SectionHeading } from \"@/components/cologne/section-heading\"\n\n/** Full-bleed download banner over the night-sky scenery. */\nexport function Cta({\n  eyebrow = \"Fast. Easy. Smart.\",\n  title = \"Find the shortest way to nirvana — just with your app.\",\n  description = \"Download Cologne for iPhone and plan your next trip in minutes.\",\n  secondary = { label: \"See how it works\", href: \"/how-it-works\" },\n  scene = \"night\",\n}: {\n  eyebrow?: string\n  title?: string\n  description?: string\n  secondary?: { label: string; href: string } | null\n  scene?: SceneryVariant\n}) {\n  return (\n    <section className=\"relative isolate overflow-hidden bg-ink text-white\">\n      <Scenery variant={scene} className=\"absolute inset-0 -z-10\" />\n      <div className=\"absolute inset-0 -z-10 bg-ink/20\" />\n      <div className=\"mx-auto max-w-3xl px-4 py-24 sm:px-6 sm:py-32\">\n        <SectionHeading\n          align=\"center\"\n          tone=\"inverted\"\n          eyebrow={eyebrow}\n          title={title}\n          description={description}\n          rule={false}\n        />\n        <div className=\"mt-10 flex flex-wrap justify-center gap-3\">\n          <AppStoreButton tone=\"light\" />\n          {secondary ? (\n            <PillButton asChild tone=\"glass\">\n              <Link href={secondary.href}>\n                {secondary.label}\n                <ChevronRight aria-hidden=\"true\" />\n              </Link>\n            </PillButton>\n          ) : null}\n        </div>\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/cologne/cta.tsx"
+    }
+  ],
+  "categories": [
+    "cta"
+  ],
+  "type": "registry:block"
+}

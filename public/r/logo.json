@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logo",
+  "title": "Logo",
+  "description": "Cologne mark, wordmark and iOS-style app icon tile.",
+  "files": [
+    {
+      "path": "src/components/cologne/logo.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\n/**\n * The Cologne mark: a circle split on the diagonal into the two brand teals.\n * Colors are fixed on purpose so the mark reads the same on light and dark.\n */\nexport function LogoMark({\n  className,\n  ...props\n}: React.ComponentProps<\"svg\">) {\n  return (\n    <svg\n      viewBox=\"0 0 320 320\"\n      fill=\"none\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      aria-hidden=\"true\"\n      className={cn(\"size-8 shrink-0\", className)}\n      {...props}\n    >\n      <circle cx=\"160\" cy=\"160\" r=\"160\" fill=\"#348576\" />\n      <path\n        d=\"M160 0C248.366 0 320 71.6344 320 160C320 204.183 302.091 244.182 273.137 273.137L46.8633 46.8633C75.8176 17.909 115.817 0 160 0Z\"\n        fill=\"#67D6C2\"\n      />\n    </svg>\n  )\n}\n\n/** Mark + wordmark. The wordmark inherits `currentColor`. */\nexport function Logo({\n  className,\n  name = \"Cologne\",\n  markClassName,\n}: {\n  className?: string\n  name?: string\n  markClassName?: string\n}) {\n  return (\n    <span\n      className={cn(\n        \"inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight\",\n        className\n      )}\n    >\n      <LogoMark className={cn(\"size-7\", markClassName)} />\n      <span>{name}</span>\n    </span>\n  )\n}\n\n/** The mark on a white rounded tile, styled like an iOS app icon. */\nexport function AppIcon({ className }: { className?: string }) {\n  return (\n    <span\n      className={cn(\n        \"inline-flex size-16 items-center justify-center rounded-[22%] bg-white shadow-float\",\n        className\n      )}\n    >\n      <LogoMark className=\"size-[58%]\" />\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/cologne/logo.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

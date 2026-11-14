@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logo-cloud",
+  "title": "Logo Cloud",
+  "description": "Dark \"As featured in\" strip with placeholder wordmarks.",
+  "files": [
+    {
+      "path": "src/components/cologne/logo-cloud.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\n/**\n * \"As featured in\" strip. The names below are fictional placeholders —\n * replace them with real publications (or their SVG logos) once you have\n * permission to show them.\n */\nconst defaultLogos = [\n  { name: \"Wanderly\", className: \"font-serif text-2xl italic\" },\n  { name: \"NORTHBOUND\", className: \"text-lg font-bold tracking-[0.25em]\" },\n  { name: \"Atlas Weekly\", className: \"font-serif text-xl font-semibold\" },\n  { name: \"drift.\", className: \"text-2xl font-black lowercase\" },\n  { name: \"The Voyager\", className: \"text-lg font-medium tracking-wide uppercase\" },\n]\n\nexport function LogoCloud({\n  label = \"As featured in\",\n  logos = defaultLogos,\n}: {\n  label?: string\n  logos?: { name: string; className?: string }[]\n}) {\n  return (\n    <section className=\"bg-ink py-12 text-ink-foreground\">\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6\">\n        <p className=\"text-center text-xs font-semibold tracking-[0.2em] text-ink-foreground/50 uppercase\">\n          {label}\n        </p>\n        <ul className=\"mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 sm:justify-between\">\n          {logos.map((logo) => (\n            <li\n              key={logo.name}\n              className={cn(\"text-ink-foreground/65 select-none\", logo.className)}\n            >\n              {logo.name}\n            </li>\n          ))}\n        </ul>\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/cologne/logo-cloud.tsx"
+    }
+  ],
+  "categories": [
+    "social-proof"
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pill-button",
+  "title": "Pill Button",
+  "description": "Rounded brand button built on the shadcn/ui Button (outline, light, glass, solid).",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "src/components/cologne/pill-button.tsx",
+      "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\n\n/**\n * The rounded \"pill\" button used throughout the Cologne design.\n * It wraps the stock shadcn/ui `Button`, so it keeps focus rings,\n * `asChild` and accessibility, and only layers the brand styles on top.\n */\nconst pillButtonVariants = cva(\n  \"rounded-full font-semibold tracking-wide transition-[color,background-color,border-color,box-shadow,transform] [&_svg]:transition-transform hover:[&_svg:last-child]:translate-x-0.5\",\n  {\n    variants: {\n      tone: {\n        /** Teal outline on light surfaces (the default in the design). */\n        outline:\n          \"border border-brand bg-transparent text-foreground hover:border-brand-deep hover:bg-brand/10 hover:text-foreground\",\n        /** White pill for dark or photographic backgrounds. */\n        light:\n          \"border border-white bg-white text-ink shadow-soft hover:bg-white/90 hover:text-ink\",\n        /** Translucent outline for dark or photographic backgrounds. */\n        glass:\n          \"border border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white/20 hover:text-white\",\n        /** Solid brand fill for the primary action on light surfaces. */\n        solid:\n          \"border border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground\",\n      },\n      size: {\n        sm: \"h-9 gap-1.5 px-4 text-xs\",\n        default: \"h-11 gap-2 px-6 text-[13px]\",\n        lg: \"h-12 gap-2 px-7 text-sm\",\n      },\n    },\n    defaultVariants: {\n      tone: \"outline\",\n      size: \"default\",\n    },\n  }\n)\n\ntype PillButtonProps = Omit<\n  React.ComponentProps<typeof Button>,\n  \"variant\" | \"size\"\n> &\n  VariantProps<typeof pillButtonVariants>\n\nfunction PillButton({ className, tone, size, ...props }: PillButtonProps) {\n  return (\n    <Button\n      variant=\"ghost\"\n      data-tone={tone ?? \"outline\"}\n      className={cn(pillButtonVariants({ tone, size }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { PillButton, pillButtonVariants }\n",
+      "type": "registry:component",
+      "target": "components/cologne/pill-button.tsx"
+    }
+  ],
+  "type": "registry:component"
+}
