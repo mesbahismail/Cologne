@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
 
@@ -64,7 +65,12 @@ export function PressGrid({
 export function PressCard({ post }: { post: PressPost }) {
   return (
     <Card className="group relative h-full gap-0 border-0 py-0 shadow-soft ring-0 transition-transform hover:-translate-y-1">
-      <Scenery variant={post.scene} className="aspect-[16/10]" />
+      <PressCover
+        post={post}
+        className="aspect-[16/10]"
+        imageClassName="transition-transform duration-500 group-hover:scale-[1.04]"
+        sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+      />
       <CardContent className="flex flex-1 flex-col gap-3 py-6">
         <time
           dateTime={post.date}
@@ -90,5 +96,42 @@ export function PressCard({ post }: { post: PressPost }) {
         </span>
       </CardContent>
     </Card>
+  )
+}
+
+/**
+ * A post's cover: its photo when it has one, otherwise its illustration.
+ * Decorative by default; pass `alt` where the image should be announced.
+ */
+export function PressCover({
+  post,
+  alt = "",
+  sizes,
+  priority,
+  className,
+  imageClassName,
+}: {
+  post: PressPost
+  alt?: string
+  sizes: string
+  priority?: boolean
+  className?: string
+  imageClassName?: string
+}) {
+  if (!post.image) {
+    return <Scenery variant={post.scene} label={alt || undefined} className={className} />
+  }
+
+  return (
+    <div className={cn("relative overflow-hidden bg-muted", className)}>
+      <Image
+        src={post.image}
+        alt={alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        className={cn("object-cover", imageClassName)}
+      />
+    </div>
   )
 }

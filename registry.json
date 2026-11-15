@@ -104,7 +104,7 @@
       "name": "press-data",
       "type": "registry:lib",
       "title": "Press Data",
-      "description": "Sample press / blog posts and date helpers used by the press grid and article page.",
+      "description": "Sample press / blog posts and date helpers used by the press grid and article page. Posts point to cover photos in public/images/press; remove a post's image field to show its illustration instead.",
       "registryDependencies": [
         "@cologne/scenery"
       ],
@@ -485,7 +485,7 @@
       "name": "testimonials",
       "type": "registry:block",
       "title": "Testimonials",
-      "description": "Three quote cards with overlapping avatars.",
+      "description": "Three quote cards with overlapping avatars. The sample avatars load from public/images/people and fall back to initials when the photo is missing.",
       "dependencies": [
         "lucide-react"
       ],

@@ -6,8 +6,7 @@ import { ChevronLeft } from "lucide-react"
 import { formatPostDate, getPressPost, pressPosts } from "@/lib/press"
 import { AppStoreButton } from "@/components/cologne/app-store-button"
 import { Newsletter } from "@/components/cologne/newsletter"
-import { PressCard } from "@/components/cologne/press-grid"
-import { Scenery } from "@/components/cologne/scenery"
+import { PressCard, PressCover } from "@/components/cologne/press-grid"
 import { SiteFooter } from "@/components/cologne/site-footer"
 import { SiteHeader } from "@/components/cologne/site-header"
 
@@ -52,7 +51,13 @@ export default async function PressPostPage({ params }: Props) {
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{post.excerpt}</p>
 
-          <Scenery variant={post.scene} className="mt-10 aspect-[16/9] rounded-2xl shadow-soft" />
+          <PressCover
+            post={post}
+            alt={post.imageAlt}
+            priority
+            sizes="(min-width: 768px) 720px, 100vw"
+            className="mt-10 aspect-[16/9] rounded-2xl shadow-soft"
+          />
 
           <div className="mt-10 flex flex-col gap-6 text-base leading-relaxed text-foreground/85">
             {post.body.map((paragraph) => (

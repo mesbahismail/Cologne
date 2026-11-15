@@ -62,6 +62,8 @@ Open [http://localhost:3000](http://localhost:3000).
 ├── registry/screenshots.ts    empty screenshot map shipped to registry installs
 ├── public/
 │   ├── images/hero.jpg        hero and page-hero photo
+│   ├── images/press/          press cover photos (one per post slug)
+│   ├── images/people/         testimonial portraits
 │   ├── screens/               app screenshots shown in the phone mockups
 │   ├── models/                iPhone 3D model (GLB) for the mockups
 │   ├── logo.svg               the Cologne mark
@@ -182,7 +184,7 @@ Press posts live in [`src/lib/press.ts`](src/lib/press.ts). Replace the array wi
 
   On load, the open animation runs when a phone first enters the viewport, and the page-turn follows its position on screen as you scroll. Both are disabled when the visitor prefers reduced motion. The clay fallback does the scroll page-turn with CSS scroll-driven animations (Chrome, Edge, Safari 26+), which track the nearest scroll container, so wrap phones in `overflow-clip` rather than `overflow-hidden`.
 
-- **Photos:** `<Hero image="/images/hero.jpg" />` and `<PageHero image="…" />` take a photo; omit `image` to fall back to the illustration. Press cards and banners use `<Scenery variant="alpine" />`, and the coded app screens use `<ResortScene variant="deck" />` for hotel photos. Replace either with `next/image`.
+- **Photos:** `<Hero image="/images/hero.jpg" />` and `<PageHero image="…" />` take a photo; omit `image` to fall back to the illustration. Press posts take an `image` (and `imageAlt`) in `src/lib/press.ts`, and testimonials take an `avatar`; without them, press cards fall back to their `scene` illustration and avatars to initials. The sample press and portrait photos are from [Unsplash](https://unsplash.com/license) — swap them for your own before launch, since the portraits are stock models, not real users. Banners use `<Scenery variant="alpine" />`, and the coded app screens use `<ResortScene variant="deck" />` for hotel photos; replace either with `next/image`.
 
 ### 7. Forms
 

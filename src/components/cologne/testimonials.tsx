@@ -13,23 +13,30 @@ export type Testimonial = {
   avatar?: string
 }
 
-/** Sample testimonials — replace with real, attributed quotes before launch. */
+/**
+ * Sample testimonials — replace with real, attributed quotes before launch.
+ * The sample photos in /public/images/people are Unsplash stock portraits,
+ * not real Cologne users.
+ */
 const defaultTestimonials: Testimonial[] = [
   {
     name: "Anna Weber",
     role: "Remote designer, 14 countries",
+    avatar: "/images/people/anna-weber.jpg",
     quote:
       "I planned a three-week rail trip on the couch in one evening. The route view alone saved me hours of tabs.",
   },
   {
     name: "Lucas Martin",
     role: "Travel photographer",
+    avatar: "/images/people/lucas-martin.jpg",
     quote:
       "Cologne finds places I'd never have found on my own, and the reviews have been honest every single time.",
   },
   {
     name: "Sofia Rossi",
     role: "Organises the yearly friends' trip",
+    avatar: "/images/people/sofia-rossi.jpg",
     quote:
       "Splitting the villa used to mean weeks of reminders. Now everyone pays their share before we even land.",
   },
@@ -58,7 +65,7 @@ export function Testimonials({
             <li key={t.name}>
               <Card className="relative h-full overflow-visible border-0 pt-12 text-center shadow-soft ring-0">
                 <Avatar className="absolute -top-8 left-1/2 size-16 -translate-x-1/2 ring-4 ring-background">
-                  {t.avatar ? <AvatarImage src={t.avatar} alt="" /> : null}
+                  {t.avatar ? <AvatarImage src={t.avatar} alt="" className="object-cover" /> : null}
                   <AvatarFallback
                     className={cn(
                       "text-sm font-semibold text-foreground",
