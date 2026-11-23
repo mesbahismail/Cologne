@@ -77,7 +77,7 @@ export function Hero({
           <div className="flex flex-wrap gap-3 pt-2">
             <AppStoreButton tone="light" />
             <PillButton asChild tone="glass">
-              <Link href="/how-it-works">
+              <Link href="/#how-it-works">
                 How it works
                 <ChevronRight aria-hidden="true" />
               </Link>

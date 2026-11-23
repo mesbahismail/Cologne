@@ -175,7 +175,7 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply scroll-smooth font-sans antialiased;
+    @apply scroll-smooth font-sans antialiased motion-reduce:scroll-auto;
   }
   body {
     @apply bg-background text-foreground;

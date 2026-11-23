@@ -209,7 +209,7 @@
       "name": "theme-toggle",
       "type": "registry:component",
       "title": "Theme Toggle",
-      "description": "Small floating light/dark switch for the bottom-right corner, plus the next-themes ThemeProvider to wrap your layout in.",
+      "description": "Round light/dark switch for the site header, plus the next-themes ThemeProvider to wrap your layout in.",
       "dependencies": [
         "next-themes",
         "lucide-react"
@@ -224,6 +224,25 @@
           "path": "src/components/cologne/theme-toggle.tsx",
           "type": "registry:component",
           "target": "components/cologne/theme-toggle.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "button"
+      ]
+    },
+    {
+      "name": "scroll-to-top",
+      "type": "registry:component",
+      "title": "Scroll To Top",
+      "description": "Small floating back-to-top button for the bottom-right corner that fades in once the page scrolls.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/cologne/scroll-to-top.tsx",
+          "type": "registry:component",
+          "target": "components/cologne/scroll-to-top.tsx"
         }
       ]
     },
@@ -311,7 +330,8 @@
         "@cologne/logo",
         "@cologne/pill-button",
         "@cologne/site-config",
-        "@cologne/social-icons"
+        "@cologne/social-icons",
+        "@cologne/theme-toggle"
       ],
       "files": [
         {
@@ -509,7 +529,7 @@
       "name": "cta",
       "type": "registry:block",
       "title": "Call to Action",
-      "description": "Night-sky download banner with App Store button.",
+      "description": "Download banner with App Store button, over a photo (pass image) or the night-sky scenery.",
       "dependencies": [
         "lucide-react"
       ],
@@ -636,7 +656,7 @@
       "name": "how-it-works",
       "type": "registry:block",
       "title": "How It Works",
-      "description": "Four numbered steps joined by a dashed line.",
+      "description": "Four numbered steps joined by a dashed line, optionally over a photo (pass image).",
       "dependencies": [
         "lucide-react"
       ],
@@ -698,13 +718,14 @@
       "name": "cologne",
       "type": "registry:block",
       "title": "Cologne Template",
-      "description": "The complete Cologne site: theme, every block and all pages (home, how it works, press, article, FAQ, contact, privacy, terms). The home and how-it-works pages expect a photo at public/images/hero.jpg \u2014 remove the image prop to use the illustration instead. App screenshots go in public/screens and lib/screenshots.ts.",
+      "description": "The complete Cologne site: theme, every block and all pages (home with how it works, press and FAQ sections; press list, article, contact, privacy, terms). The home page expects photos at public/images/hero.jpg, public/images/how-it-works.jpg and public/images/cta.jpg \u2014 remove the image props to use the illustrations instead. App screenshots go in public/screens and lib/screenshots.ts.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
         "@cologne/cologne-theme",
         "@cologne/theme-toggle",
+        "@cologne/scroll-to-top",
         "@cologne/site-header",
         "@cologne/site-footer",
         "@cologne/hero",
@@ -730,11 +751,6 @@
           "target": "app/page.tsx"
         },
         {
-          "path": "src/app/how-it-works/page.tsx",
-          "type": "registry:page",
-          "target": "app/how-it-works/page.tsx"
-        },
-        {
           "path": "src/app/press/page.tsx",
           "type": "registry:page",
           "target": "app/press/page.tsx"
@@ -743,11 +759,6 @@
           "path": "src/app/press/[slug]/page.tsx",
           "type": "registry:page",
           "target": "app/press/[slug]/page.tsx"
-        },
-        {
-          "path": "src/app/faq/page.tsx",
-          "type": "registry:page",
-          "target": "app/faq/page.tsx"
         },
         {
           "path": "src/app/contact/page.tsx",

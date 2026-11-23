@@ -30,7 +30,7 @@ export function SiteFooter() {
           </FooterColumn>
 
           <FooterColumn title="Help">
-            <FooterLink href="/faq">FAQ &amp; Support</FooterLink>
+            <FooterLink href="/#faq">FAQ &amp; Support</FooterLink>
             {siteConfig.legal.map((item) => (
               <FooterLink key={item.href} href={item.href}>
                 {item.title}

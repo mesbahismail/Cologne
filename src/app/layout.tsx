@@ -4,7 +4,7 @@ import { DM_Sans, Montserrat } from "next/font/google"
 import { siteConfig } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { ThemeProvider } from "@/components/theme-provider"
-import { ThemeToggle } from "@/components/cologne/theme-toggle"
+import { ScrollToTop } from "@/components/cologne/scroll-to-top"
 
 import "./globals.css"
 
@@ -56,13 +56,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={cn("font-sans", montserrat.variable, dmSans.variable)}
+      // Smooth in-page scrolling; Next.js still jumps instantly between pages.
+      data-scroll-behavior="smooth"
       // next-themes sets the theme class on <html> before React hydrates.
       suppressHydrationWarning
     >
       <body className="min-h-svh">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           {children}
-          <ThemeToggle />
+          <ScrollToTop />
         </ThemeProvider>
       </body>
     </html>

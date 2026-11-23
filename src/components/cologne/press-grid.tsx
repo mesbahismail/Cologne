@@ -11,6 +11,7 @@ import { SectionHeading } from "@/components/cologne/section-heading"
 
 /** Grid of press / blog cards. */
 export function PressGrid({
+  id,
   title = "The Press",
   description,
   posts = pressPosts,
@@ -19,6 +20,7 @@ export function PressGrid({
   headingAs = "h2",
   className,
 }: {
+  id?: string
   title?: string
   description?: string
   posts?: PressPost[]
@@ -30,7 +32,7 @@ export function PressGrid({
   const visible = limit ? posts.slice(0, limit) : posts
 
   return (
-    <section className={cn("py-20 sm:py-28", className)}>
+    <section id={id} className={cn("scroll-mt-20 py-20 sm:py-28", className)}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           align="center"

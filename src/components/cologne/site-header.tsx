@@ -19,11 +19,20 @@ import {
 import { Logo } from "@/components/cologne/logo"
 import { PillButton } from "@/components/cologne/pill-button"
 import { AppleIcon } from "@/components/cologne/social-icons"
+import { ThemeToggle } from "@/components/cologne/theme-toggle"
+
+// Landing-page sections the nav links to: "/#faq" → "faq".
+const sectionIds = siteConfig.nav.flatMap((item) => {
+  const id = item.href.split("#")[1]
+  return id ? [id] : []
+})
 
 /**
  * Site header
  * - `overlay`: transparent over a dark hero, turns solid once you scroll.
  * - `solid`:   light header for content pages.
+ * Nav links like "/#faq" scroll to that section of the landing page, and the
+ * active underline follows the section you're reading.
  */
 export function SiteHeader({
   variant = "solid",
@@ -31,18 +40,80 @@ export function SiteHeader({
   variant?: "overlay" | "solid"
 }) {
   const pathname = usePathname()
+  const isHome = pathname === "/"
   const [scrolled, setScrolled] = React.useState(false)
+  // Landing-page section under the header (e.g. "faq"), or null between them.
+  const [section, setSection] = React.useState<string | null>(null)
 
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12)
+      if (!isHome) return
+      // A section is current while it crosses a line a third of the way down.
+      // At the very bottom, sections near the end can't scroll up that far, so
+      // the last one that's on screen wins instead.
+      const line = window.innerHeight / 3
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      const rects = sectionIds.map((id) => ({
+        id,
+        rect: document.getElementById(id)?.getBoundingClientRect(),
+      }))
+      const current = atBottom
+        ? rects.findLast(({ rect }) => rect && rect.top < window.innerHeight && rect.bottom > 0)
+        : rects.find(({ rect }) => rect && rect.top <= line && rect.bottom > line)
+      setSection(current?.id ?? null)
+    }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+    window.addEventListener("resize", onScroll)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [isHome])
 
   const onDark = variant === "overlay" && !scrolled
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href)
+
+  const isActive = (href: string) => {
+    const [path, id] = href.split("#")
+    // Section links light up while their section is on screen, and on pages
+    // that live under the same name (e.g. press articles for "/#press").
+    if (id) return isHome ? section === id : pathname === `/${id}` || pathname.startsWith(`/${id}/`)
+    if (path === "/") return isHome && section === null
+    return pathname.startsWith(path)
+  }
+
+  const [menuOpen, setMenuOpen] = React.useState(false)
+  // Section picked in the mobile menu, scrolled to once the menu has closed
+  // and released its scroll lock. `null` means the top of the page.
+  const pendingScroll = React.useRef<{ id: string | null } | null>(null)
+
+  // The <html> element's scroll-smooth handles the motion (and reduced motion).
+  const scrollToSection = (id: string | null) => {
+    if (id) document.getElementById(id)?.scrollIntoView()
+    else window.scrollTo({ top: 0 })
+    window.history.replaceState(null, "", id ? `#${id}` : "/")
+  }
+
+  // On the landing page, nav links scroll straight to their section instead
+  // of going through a route change. From other pages, "/#faq" etc. navigate
+  // to the landing page as usual and Next.js scrolls to the section.
+  const onNavClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    fromMenu = false
+  ) => {
+    const [path, id = null] = href.split("#")
+    if (!isHome || path !== "/" || (id && !document.getElementById(id))) return
+    event.preventDefault()
+    if (fromMenu) {
+      pendingScroll.current = { id }
+      setMenuOpen(false)
+    } else {
+      scrollToSection(id)
+    }
+  }
 
   return (
     <header
@@ -71,7 +142,8 @@ export function SiteHeader({
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={active ? "page" : undefined}
+                onClick={(event) => onNavClick(event, item.href)}
+                aria-current={active ? (item.href.includes("#") ? "location" : "page") : undefined}
                 className={cn(
                   "relative rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   onDark
@@ -92,6 +164,10 @@ export function SiteHeader({
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle
+            className={cn(onDark && "text-white hover:bg-white/10 hover:text-white dark:hover:bg-white/10")}
+          />
+
           <PillButton
             asChild
             size="sm"
@@ -104,7 +180,7 @@ export function SiteHeader({
             </a>
           </PillButton>
 
-          <Sheet>
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <Button
                 variant="ghost"
@@ -120,6 +196,11 @@ export function SiteHeader({
             </SheetTrigger>
             <SheetContent
               side="right"
+              onCloseAutoFocus={() => {
+                if (!pendingScroll.current) return
+                scrollToSection(pendingScroll.current.id)
+                pendingScroll.current = null
+              }}
               className="gap-0 border-none bg-ink data-[side=right]:w-full text-ink-foreground sm:max-w-sm [&>[data-slot=sheet-close]]:top-5 [&>[data-slot=sheet-close]]:right-4 [&>[data-slot=sheet-close]]:text-ink-foreground [&>[data-slot=sheet-close]:hover]:bg-white/10 [&>[data-slot=sheet-close]:hover]:text-white"
             >
               <SheetTitle className="flex h-18 items-center px-6 text-ink-foreground">
@@ -131,7 +212,8 @@ export function SiteHeader({
                   <SheetClose asChild key={item.href}>
                     <Link
                       href={item.href}
-                      aria-current={isActive(item.href) ? "page" : undefined}
+                      onClick={(event) => onNavClick(event, item.href, true)}
+                      aria-current={isActive(item.href) ? (item.href.includes("#") ? "location" : "page") : undefined}
                       className={cn(
                         "py-2 text-2xl font-medium tracking-tight transition-colors",
                         isActive(item.href)
