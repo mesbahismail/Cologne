@@ -38,7 +38,7 @@ export default function HomePage() {
           eyebrow="Stays you'll love"
           title="Find the right place anywhere you go"
           description="Hand-picked hotels, apartments and hostels with honest reviews, live prices and the fastest route to get there."
-          cta={{ label: "Read more", href: "/press/fastest-route-between-cities" }}
+          download
           media={<PhonePair left="details" right="reviews" />}
           className="pt-0 sm:pt-0"
         />
@@ -46,7 +46,7 @@ export default function HomePage() {
         {/* The nav's "/#…" links scroll to the sections with these ids. */}
         <HowItWorks id="how-it-works" image="/images/how-it-works.jpg" />
 
-        <VideoBanner />
+        <VideoBanner image="/images/video.jpg" />
 
         <FeatureShowcase />
 

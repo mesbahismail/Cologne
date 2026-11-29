@@ -2,9 +2,13 @@ import Image from "next/image"
 import { Download, Route, Search, Wallet, type LucideIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Reveal } from "@/components/cologne/reveal"
 import { SectionHeading } from "@/components/cologne/section-heading"
 
 export type Step = { icon: LucideIcon; title: string; description: string }
+
+/** Milliseconds between one step animating in and the next. */
+const STEP_GAP = 350
 
 const defaultSteps: Step[] = [
   {
@@ -75,29 +79,43 @@ export function HowItWorks({
         <SectionHeading align="center" eyebrow={eyebrow} title={title} description={description} />
 
         <ol className="relative mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          <span
+          {/* Grey dashed connector that draws from the first step to the last,
+              reaching each icon just as it pops in. */}
+          <Reveal
+            as="span"
+            variant="draw"
+            duration={(steps.length - 1) * STEP_GAP}
             aria-hidden="true"
-            className="absolute top-8 right-[12.5%] left-[12.5%] hidden border-t-2 border-dashed border-brand/40 lg:block"
-          />
+            className="absolute top-8 right-[12.5%] left-[12.5%] hidden h-0.5 -translate-y-1/2 lg:block"
+          >
+            <span className="block border-t-2 border-dashed border-foreground/20" />
+          </Reveal>
           {steps.map((step, i) => {
             const Icon = step.icon
+            const delay = i * STEP_GAP
             return (
               <li key={step.title} className="relative flex flex-col items-center text-center">
-                <span className="relative flex size-16 items-center justify-center rounded-full bg-card text-primary shadow-soft ring-1 ring-brand/30">
-                  <Icon className="size-6" aria-hidden="true" />
-                  <span className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">
-                    {i + 1}
+                <Reveal variant="up" delay={delay}>
+                  <span className="relative flex size-16 items-center justify-center rounded-full bg-card text-primary shadow-soft ring-1 ring-brand/30">
+                    <Icon className="size-6" aria-hidden="true" />
+                    <span className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">
+                      {i + 1}
+                    </span>
                   </span>
-                </span>
-                <h3 className="mt-6 font-semibold">{step.title}</h3>
-                <p
+                </Reveal>
+                <Reveal as="h3" delay={delay + 150} className="mt-6 font-semibold">
+                  {step.title}
+                </Reveal>
+                <Reveal
+                  as="p"
+                  delay={delay + 250}
                   className={cn(
                     "mt-2 max-w-60 text-sm leading-relaxed",
                     image ? "text-foreground/80" : "text-muted-foreground"
                   )}
                 >
                   {step.description}
-                </p>
+                </Reveal>
               </li>
             )
           })}

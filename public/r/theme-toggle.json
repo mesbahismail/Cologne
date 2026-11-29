@@ -7,9 +7,6 @@
     "next-themes",
     "lucide-react"
   ],
-  "registryDependencies": [
-    "button"
-  ],
   "files": [
     {
       "path": "src/components/theme-provider.tsx",
@@ -19,7 +16,7 @@
     },
     {
       "path": "src/components/cologne/theme-toggle.tsx",
-      "content": "\"use client\"\n\nimport { Moon, Sun } from \"lucide-react\"\nimport { useTheme } from \"next-themes\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\n\n/**\n * Round light/dark switch for the site header. Needs `ThemeProvider` in the\n * layout. Pass `className` to recolor it, e.g. white text over a dark hero.\n */\nexport function ThemeToggle({ className }: { className?: string }) {\n  const { resolvedTheme, setTheme } = useTheme()\n\n  return (\n    <Button\n      type=\"button\"\n      variant=\"ghost\"\n      size=\"icon\"\n      onClick={() => setTheme(resolvedTheme === \"dark\" ? \"light\" : \"dark\")}\n      className={cn(\"relative rounded-full\", className)}\n    >\n      {/* Icons swap through the `dark:` variant, so the first paint is already right. */}\n      <Sun\n        aria-hidden=\"true\"\n        className=\"size-[18px] scale-100 rotate-0 transition-transform duration-300 dark:scale-0 dark:-rotate-90\"\n      />\n      <Moon\n        aria-hidden=\"true\"\n        className=\"absolute size-[18px] scale-0 rotate-90 transition-transform duration-300 dark:scale-100 dark:rotate-0\"\n      />\n      <span className=\"sr-only\">Toggle dark mode</span>\n    </Button>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { Moon, Sun } from \"lucide-react\"\nimport { useTheme } from \"next-themes\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * Round light/dark switch for the site header, styled like `ScrollToTop`.\n * Needs `ThemeProvider` in the layout. Use `tone=\"onDark\"` over a dark hero.\n */\nexport function ThemeToggle({\n  className,\n  tone = \"default\",\n}: {\n  className?: string\n  tone?: \"default\" | \"onDark\"\n}) {\n  const { resolvedTheme, setTheme } = useTheme()\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => setTheme(resolvedTheme === \"dark\" ? \"light\" : \"dark\")}\n      className={cn(\n        \"relative flex size-9 shrink-0 items-center justify-center rounded-full border shadow-soft backdrop-blur-md transition-[background-color,border-color,color,scale] duration-300 outline-none active:scale-95 focus-visible:ring-3 focus-visible:ring-ring/50\",\n        tone === \"onDark\"\n          ? \"border-white/25 bg-white/10 text-white hover:bg-white/20\"\n          : \"border-border bg-card/80 text-foreground hover:bg-card\",\n        className\n      )}\n    >\n      {/* Icons swap through the `dark:` variant, so the first paint is already right. */}\n      <Sun\n        aria-hidden=\"true\"\n        className=\"size-4 scale-100 rotate-0 transition-transform duration-300 dark:scale-0 dark:-rotate-90\"\n      />\n      <Moon\n        aria-hidden=\"true\"\n        className=\"absolute size-4 scale-0 rotate-90 transition-transform duration-300 dark:scale-100 dark:rotate-0\"\n      />\n      <span className=\"sr-only\">Toggle dark mode</span>\n    </button>\n  )\n}\n",
       "type": "registry:component",
       "target": "components/cologne/theme-toggle.tsx"
     }

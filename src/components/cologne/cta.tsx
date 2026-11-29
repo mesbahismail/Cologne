@@ -2,20 +2,23 @@ import Image from "next/image"
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
 
+import { cn } from "@/lib/utils"
 import { AppStoreButton } from "@/components/cologne/app-store-button"
 import { PillButton } from "@/components/cologne/pill-button"
 import { Scenery, type SceneryVariant } from "@/components/cologne/scenery"
 import { SectionHeading } from "@/components/cologne/section-heading"
 
 /**
- * Full-bleed download banner. Pass `image` for a photo background; without it
- * the block falls back to the `scene` illustration.
+ * Full-bleed download banner. Pass `image` for a photo background, washed in
+ * the page color and faded into its neighbours like `HowItWorks`; without it
+ * the block falls back to the `scene` illustration with white text.
+ * Pass `secondary` to add a second button next to the App Store one.
  */
 export function Cta({
   eyebrow = "Fast. Easy. Smart.",
   title = "Find the shortest way to nirvana — just with your app.",
   description = "Download Cologne for iPhone and plan your next trip in minutes.",
-  secondary = { label: "See how it works", href: "/#how-it-works" },
+  secondary = null,
   image,
   scene = "night",
 }: {
@@ -27,14 +30,21 @@ export function Cta({
   scene?: SceneryVariant
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink text-white">
+    <section
+      className={cn(
+        "relative isolate overflow-hidden",
+        image ? "text-foreground" : "bg-ink text-white"
+      )}
+    >
       {image ? (
         <>
           <Image src={image} alt="" fill sizes="100vw" className="-z-20 object-cover" />
-          {/* A light tint keeps the photo visible; the soft patch behind the copy
-              keeps white text readable over bright fog. */}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/45 via-ink/25 to-ink/50" />
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_60%_at_center,color-mix(in_oklab,var(--color-ink)_60%,transparent),transparent)]" />
+          {/* Same wash as HowItWorks: the photo takes the page color and fades
+              out at the top and bottom edges into the neighbouring sections. */}
+          <div className="absolute inset-0 -z-10 bg-background/45 dark:bg-background/60" />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,var(--background),transparent_22%,transparent_78%,var(--background))]" />
+          {/* Soft glow behind the copy so it reads over the darker parts. */}
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_65%_50%_at_center,color-mix(in_oklab,var(--background)_70%,transparent),transparent)]" />
         </>
       ) : (
         <>
@@ -45,16 +55,16 @@ export function Cta({
       <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6 sm:py-32">
         <SectionHeading
           align="center"
-          tone="inverted"
+          tone={image ? "default" : "inverted"}
           eyebrow={eyebrow}
           title={title}
           description={description}
           rule={false}
         />
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <AppStoreButton tone="light" />
+          <AppStoreButton tone={image ? "solid" : "light"} />
           {secondary ? (
-            <PillButton asChild tone="glass">
+            <PillButton asChild tone={image ? "outline" : "glass"}>
               <Link href={secondary.href}>
                 {secondary.label}
                 <ChevronRight aria-hidden="true" />

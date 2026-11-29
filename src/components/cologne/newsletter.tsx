@@ -15,9 +15,9 @@ import { SectionHeading } from "@/components/cologne/section-heading"
  * only shows the success state (useful for previews).
  */
 export function Newsletter({
-  eyebrow = "Newsletter",
+  eyebrow = "Subscribe",
   title = "Travel ideas, straight to your inbox",
-  description = "One email a month with new destinations, app updates and member-only deals. No spam.",
+  description = "New destinations, app updates and member-only deals. One email a month, no spam.",
   onSubscribe,
   className,
 }: {

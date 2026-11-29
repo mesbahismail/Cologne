@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orbit-ring",
+  "title": "Orbit Ring",
+  "description": "Dashed circle drawn through the centers of the icons marked data-orbit-icon in its parent; used behind the phone in the feature showcase.",
+  "files": [
+    {
+      "path": "src/components/cologne/orbit-ring.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype Ring = { x: number; y: number; r: number }\n\n/**\n * A circle drawn through the centers of every `[data-orbit-icon]` element in\n * its parent, which must be positioned (`relative`). Re-measures on resize.\n * Shown from `lg` up, where the icons sit around a central device.\n */\nexport function OrbitRing({ className }: { className?: string }) {\n  const ref = React.useRef<HTMLDivElement>(null)\n  const [ring, setRing] = React.useState<Ring | null>(null)\n\n  React.useLayoutEffect(() => {\n    const container = ref.current?.parentElement\n    if (!container) return\n\n    const measure = () => {\n      // Layout offsets ignore transforms, so entrance animations don't skew it.\n      const points = Array.from(container.querySelectorAll<HTMLElement>(\"[data-orbit-icon]\"))\n        .filter((el) => el.offsetParent !== null)\n        .map((el) => {\n          const { x, y } = offsetWithin(el, container)\n          return { x: x + el.offsetWidth / 2, y: y + el.offsetHeight / 2 }\n        })\n      if (points.length < 2) return setRing(null)\n      const x = points.reduce((sum, p) => sum + p.x, 0) / points.length\n      const y = points.reduce((sum, p) => sum + p.y, 0) / points.length\n      const r = points.reduce((sum, p) => sum + Math.hypot(p.x - x, p.y - y), 0) / points.length\n      setRing({ x, y, r })\n    }\n\n    measure()\n    const observer = new ResizeObserver(measure)\n    observer.observe(container)\n    return () => observer.disconnect()\n  }, [])\n\n  return (\n    <div\n      ref={ref}\n      aria-hidden=\"true\"\n      className={cn(\n        \"pointer-events-none absolute hidden rounded-full border border-dashed border-foreground/20 lg:block\",\n        className\n      )}\n      style={\n        ring\n          ? { left: ring.x - ring.r, top: ring.y - ring.r, width: ring.r * 2, height: ring.r * 2 }\n          : { display: \"none\" }\n      }\n    />\n  )\n}\n\nfunction offsetWithin(el: HTMLElement, container: HTMLElement) {\n  let x = 0\n  let y = 0\n  let node: HTMLElement | null = el\n  while (node && node !== container) {\n    x += node.offsetLeft\n    y += node.offsetTop\n    node = node.offsetParent as HTMLElement | null\n  }\n  return { x, y }\n}\n",
+      "type": "registry:component",
+      "target": "components/cologne/orbit-ring.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

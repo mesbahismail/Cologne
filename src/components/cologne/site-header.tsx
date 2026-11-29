@@ -163,10 +163,8 @@ export function SiteHeader({
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <ThemeToggle
-            className={cn(onDark && "text-white hover:bg-white/10 hover:text-white dark:hover:bg-white/10")}
-          />
+        <div className="flex items-center gap-3 sm:gap-4">
+          <ThemeToggle tone={onDark ? "onDark" : "default"} />
 
           <PillButton
             asChild
