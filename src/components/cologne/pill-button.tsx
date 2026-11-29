@@ -8,9 +8,11 @@ import { Button } from "@/components/ui/button"
  * The rounded "pill" button used throughout the Cologne design.
  * It wraps the stock shadcn/ui `Button`, so it keeps focus rings,
  * `asChild` and accessibility, and only layers the brand styles on top.
+ * On phones it fills the width of its container; from `sm` up it sizes to
+ * its label. Pass `w-auto` to keep it compact on phones too.
  */
 const pillButtonVariants = cva(
-  "rounded-full font-semibold tracking-wide transition-[color,background-color,border-color,box-shadow,transform] [&_svg]:transition-transform hover:[&_svg:last-child]:translate-x-0.5",
+  "w-full rounded-full font-semibold sm:w-auto tracking-wide transition-[color,background-color,border-color,box-shadow,transform] [&_svg]:transition-transform hover:[&_svg:last-child]:translate-x-0.5",
   {
     variants: {
       tone: {

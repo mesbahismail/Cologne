@@ -76,7 +76,10 @@ export function Newsletter({
               required
               autoComplete="email"
               placeholder="Your email address"
-              className="h-11 flex-1 rounded-full border-transparent bg-card px-5 shadow-soft"
+              // flex-1 only in the row layout: in the stacked phone layout it
+              // would size the height and squash the field below h-11. Text
+              // stays 16px on phones so iOS doesn't zoom in on focus.
+              className="h-11 rounded-full border-transparent bg-card px-5 text-center shadow-soft sm:flex-1 sm:text-left"
             />
             <PillButton type="submit" disabled={status === "loading"}>
               {status === "loading" ? "Subscribing…" : "Subscribe"}

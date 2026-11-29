@@ -7,7 +7,6 @@ import { Menu } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { siteConfig } from "@/lib/site"
-import { Button } from "@/components/ui/button"
 import {
   Sheet,
   SheetClose,
@@ -180,17 +179,19 @@ export function SiteHeader({
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
+              {/* Same round style as ThemeToggle beside it. */}
+              <button
+                type="button"
                 className={cn(
-                  "rounded-full lg:hidden",
-                  onDark && "text-white hover:bg-white/10 hover:text-white"
+                  "flex size-9 shrink-0 items-center justify-center rounded-full border shadow-soft backdrop-blur-md transition-[background-color,border-color,color,scale] duration-300 outline-none active:scale-95 focus-visible:ring-3 focus-visible:ring-ring/50 lg:hidden",
+                  onDark
+                    ? "border-white/25 bg-white/10 text-white hover:bg-white/20"
+                    : "border-border bg-card/80 text-foreground hover:bg-card"
                 )}
               >
-                <Menu className="size-5" />
+                <Menu aria-hidden="true" className="size-4" />
                 <span className="sr-only">Open menu</span>
-              </Button>
+              </button>
             </SheetTrigger>
             <SheetContent
               side="right"
@@ -225,7 +226,7 @@ export function SiteHeader({
                 ))}
               </nav>
               <div className="p-6">
-                <PillButton asChild tone="light" className="w-full">
+                <PillButton asChild tone="light" className="sm:w-full">
                   <a href={siteConfig.appStoreUrl} target="_blank" rel="noopener noreferrer">
                     <AppleIcon className="size-[1.15em] -translate-y-px" />
                     Download for {siteConfig.platform}

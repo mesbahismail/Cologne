@@ -364,7 +364,6 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "button",
         "sheet",
         "@cologne/logo",
         "@cologne/pill-button",

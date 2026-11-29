@@ -51,6 +51,9 @@ export const siteConfig = {
     address: ["Example Street 1", "50667 Cologne, Germany"],
   },
 
+  /** Studio credited in the footer ("Made with love by …"). */
+  madeBy: "Mesbah Lab",
+
   socials: {
     x: "https://x.com/",
     instagram: "https://instagram.com/",
