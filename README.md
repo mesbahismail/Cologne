@@ -19,7 +19,7 @@ Cologne is a marketing site for a fictional travel app. It's a complete, respons
 - **Built on shadcn/ui.** Sections are composed from stock shadcn/ui components (Button, Card, Accordion, Sheet, Carousel, Avatar, Input…) plus a thin brand layer.
 - **Real 3D iPhones that move like a book.** Mockups are a real iPhone 17 Pro model (three.js) with your screenshots on the screen, in black or white. They swing open like book pages when they first appear and keep turning on their spine as you scroll.
 - **Real screens, with a coded fallback.** Mockups show your app's own screenshots from `public/screens`. Any screen without a screenshot falls back to a version built in code, and image slots fall back to SVG illustrations.
-- **Light and dark mode.** Follows the visitor's system setting, with a toggle in the header, next to Download, to switch by hand.
+- **Light and dark mode.** Opens in light mode, with a toggle in the header, next to Download, to switch to dark. The choice is remembered.
 - **One file to rebrand.** Name, links, App Store URL, contact details and socials live in [`src/lib/site.ts`](src/lib/site.ts).
 - **Accessible and responsive.** Semantic landmarks, labelled controls, visible focus rings, reduced-motion support, and layouts from 360 px phones to wide desktops.
 
@@ -212,14 +212,14 @@ export async function sendMessage(message: ContactMessage) {
 Dark colors live under `.dark` in [`globals.css`](src/app/globals.css). [`next-themes`](https://github.com/pacocoursey/next-themes) adds that class to `<html>`, set up in [`layout.tsx`](src/app/layout.tsx):
 
 ```tsx
-<ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+<ThemeProvider attribute="class" defaultTheme="light" disableTransitionOnChange>
   {children}
   <ScrollToTop />
 </ThemeProvider>
 ```
 
-- The site follows the visitor's system setting until they use the toggle, then remembers their choice.
-- To open in light mode for everyone, set `defaultTheme="light"`. To drop dark mode entirely, remove `<ThemeToggle />` from [`site-header.tsx`](src/components/cologne/site-header.tsx) and set `forcedTheme="light"`.
+- The site opens in light mode for everyone until they use the toggle, then remembers their choice.
+- To follow the visitor's system setting instead, set `defaultTheme="system"` and add `enableSystem`. To drop dark mode entirely, remove `<ThemeToggle />` from [`site-header.tsx`](src/components/cologne/site-header.tsx) and set `forcedTheme="light"`.
 - [`<ThemeToggle />`](src/components/cologne/theme-toggle.tsx) is a 36 px round button in the header, just before the Download pill. It turns white over the dark hero, like the rest of the header.
 - [`<ScrollToTop />`](src/components/cologne/scroll-to-top.tsx) is a 36 px round back-to-top button fixed 16 px (24 px from `sm`) from the bottom-right corner. It fades in once the page has scrolled 400 px (change it with `threshold`) and scrolls smoothly unless the visitor prefers reduced motion. Pass `className` to move it, for example to the bottom-left: `className="right-auto left-4 sm:right-auto sm:left-6"`.
 

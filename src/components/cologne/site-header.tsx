@@ -15,9 +15,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { AppStoreButton } from "@/components/cologne/app-store-button"
 import { Logo } from "@/components/cologne/logo"
-import { PillButton } from "@/components/cologne/pill-button"
-import { AppleIcon } from "@/components/cologne/social-icons"
 import { ThemeToggle } from "@/components/cologne/theme-toggle"
 
 // Landing-page sections the nav links to: "/#faq" → "faq".
@@ -165,17 +164,14 @@ export function SiteHeader({
         <div className="flex items-center gap-3 sm:gap-4">
           <ThemeToggle tone={onDark ? "onDark" : "default"} />
 
-          <PillButton
-            asChild
+          {/* Same button as the page's App Store calls to action: white over
+              the dark hero (like the hero's own), solid brand once scrolled. */}
+          <AppStoreButton
             size="sm"
-            tone={onDark ? "light" : "outline"}
+            label="Download"
+            tone={onDark ? "light" : "solid"}
             className="hidden sm:inline-flex"
-          >
-            <a href={siteConfig.appStoreUrl} target="_blank" rel="noopener noreferrer">
-              <AppleIcon className="size-[1.15em] -translate-y-px" />
-              Download
-            </a>
-          </PillButton>
+          />
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
@@ -226,12 +222,11 @@ export function SiteHeader({
                 ))}
               </nav>
               <div className="p-6">
-                <PillButton asChild tone="light" className="sm:w-full">
-                  <a href={siteConfig.appStoreUrl} target="_blank" rel="noopener noreferrer">
-                    <AppleIcon className="size-[1.15em] -translate-y-px" />
-                    Download for {siteConfig.platform}
-                  </a>
-                </PillButton>
+                <AppStoreButton
+                  tone="light"
+                  label={`Download for ${siteConfig.platform}`}
+                  className="sm:w-full"
+                />
               </div>
             </SheetContent>
           </Sheet>

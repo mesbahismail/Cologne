@@ -1,12 +1,9 @@
 import Image from "next/image"
-import Link from "next/link"
-import { ChevronRight } from "lucide-react"
 
 import { siteConfig } from "@/lib/site"
 import { AppPhone } from "@/components/cologne/app-screens"
 import { AppStoreButton } from "@/components/cologne/app-store-button"
 import { AppIcon } from "@/components/cologne/logo"
-import { PillButton } from "@/components/cologne/pill-button"
 import { Reveal } from "@/components/cologne/reveal"
 import { Scenery } from "@/components/cologne/scenery"
 import { ScrollCue } from "@/components/cologne/scroll-cue"
@@ -89,12 +86,6 @@ export function Hero({
           </Reveal>
           <Reveal variant="up" delay={600} className="flex flex-wrap gap-3 pt-2">
             <AppStoreButton tone="light" />
-            <PillButton asChild tone="glass">
-              <Link href="/#how-it-works">
-                How it works
-                <ChevronRight aria-hidden="true" />
-              </Link>
-            </PillButton>
           </Reveal>
           <Reveal as="p" delay={700} className="text-xs text-white/60">
             Free on {siteConfig.platform} · Requires {siteConfig.minimumOs} or later

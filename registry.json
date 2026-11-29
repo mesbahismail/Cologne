@@ -365,10 +365,9 @@
       ],
       "registryDependencies": [
         "sheet",
+        "@cologne/app-store-button",
         "@cologne/logo",
-        "@cologne/pill-button",
         "@cologne/site-config",
-        "@cologne/social-icons",
         "@cologne/theme-toggle"
       ],
       "files": [
@@ -409,14 +408,10 @@
       "type": "registry:block",
       "title": "Hero",
       "description": "Full-height hero with photo or illustration background, two phones, app icon and App Store CTA.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "@cologne/app-screens",
         "@cologne/app-store-button",
         "@cologne/logo",
-        "@cologne/pill-button",
         "@cologne/reveal",
         "@cologne/scenery",
         "@cologne/section-heading",

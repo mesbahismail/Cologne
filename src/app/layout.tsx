@@ -62,7 +62,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-svh">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="light" disableTransitionOnChange>
           {children}
           <ScrollToTop />
         </ThemeProvider>
