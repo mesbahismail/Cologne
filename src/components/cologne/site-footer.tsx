@@ -19,7 +19,7 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-ink text-ink-foreground">
-      <div className="mx-auto max-w-6xl px-4 pt-16 pb-10 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pb-10">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
           <FooterColumn title="Explore">
             {siteConfig.nav.map((item) => (
@@ -30,7 +30,7 @@ export function SiteFooter() {
           </FooterColumn>
 
           <FooterColumn title="Help">
-            <FooterLink href="/faq">FAQ &amp; Support</FooterLink>
+            <FooterLink href="/#faq">FAQ &amp; Support</FooterLink>
             {siteConfig.legal.map((item) => (
               <FooterLink key={item.href} href={item.href}>
                 {item.title}
@@ -83,7 +83,9 @@ export function SiteFooter() {
 
         <div className="flex flex-col items-center gap-3 text-center">
           <Logo name={siteConfig.name} />
-          <p className="text-xs text-ink-foreground/60">
+          <p className="text-xs leading-relaxed text-ink-foreground/60">
+            Made with love by {siteConfig.madeBy}
+            <br />
             Available on {siteConfig.platform} · Requires {siteConfig.minimumOs} or later
           </p>
         </div>

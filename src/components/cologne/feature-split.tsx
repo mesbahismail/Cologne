@@ -3,11 +3,14 @@ import { ChevronRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { AppPhone, type ScreenName } from "@/components/cologne/app-screens"
+import { AppStoreButton } from "@/components/cologne/app-store-button"
 import { PillButton } from "@/components/cologne/pill-button"
 import { SectionHeading } from "@/components/cologne/section-heading"
 
 /**
  * Two-column feature: copy on one side, device composition on the other.
+ * On desktop the copy takes 40% of the width and the media the rest.
+ * Set `download` for an App Store button instead of a `cta` link.
  * Set `reverse` to put the media on the left (desktop). On mobile the media
  * always comes first, as in the design.
  */
@@ -17,6 +20,7 @@ export function FeatureSplit({
   title,
   description,
   cta,
+  download = false,
   media,
   reverse = false,
   className,
@@ -26,16 +30,33 @@ export function FeatureSplit({
   title: string
   description?: string
   cta?: { label: string; href: string }
+  /** Shows the App Store download button in place of `cta`. */
+  download?: boolean
   media: React.ReactNode
   reverse?: boolean
   className?: string
 }) {
   return (
     <section id={id} className={cn("scroll-mt-20 overflow-x-clip py-20 sm:py-28", className)}>
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
-        <div className={cn("order-2", reverse ? "lg:order-2 lg:pl-8" : "lg:order-1")}>
-          <SectionHeading eyebrow={eyebrow} title={title} description={description} />
-          {cta ? (
+      <div
+        className={cn(
+          "mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:gap-16",
+          reverse
+            ? "lg:grid-cols-[minmax(0,1fr)_40%]"
+            : "lg:grid-cols-[40%_minmax(0,1fr)]"
+        )}
+      >
+        <div className={cn("order-2", reverse ? "lg:order-2" : "lg:order-1")}>
+          <SectionHeading
+            eyebrow={eyebrow}
+            title={title}
+            description={description}
+            rule
+            ruleClassName="w-20"
+          />
+          {download ? (
+            <AppStoreButton tone="solid" className="mt-8" />
+          ) : cta ? (
             <PillButton asChild className="mt-8">
               <Link href={cta.href}>
                 {cta.label}

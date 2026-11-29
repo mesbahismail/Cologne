@@ -19,7 +19,7 @@ Cologne is a marketing site for a fictional travel app. It's a complete, respons
 - **Built on shadcn/ui.** Sections are composed from stock shadcn/ui components (Button, Card, Accordion, Sheet, Carousel, Avatar, Input…) plus a thin brand layer.
 - **Real 3D iPhones that move like a book.** Mockups are a real iPhone 17 Pro model (three.js) with your screenshots on the screen, in black or white. They swing open like book pages when they first appear and keep turning on their spine as you scroll.
 - **Real screens, with a coded fallback.** Mockups show your app's own screenshots from `public/screens`. Any screen without a screenshot falls back to a version built in code, and image slots fall back to SVG illustrations.
-- **Light and dark mode.** Follows the visitor's system setting, with a small floating toggle in the bottom-right corner to switch by hand.
+- **Light and dark mode.** Follows the visitor's system setting, with a toggle in the header, next to Download, to switch by hand.
 - **One file to rebrand.** Name, links, App Store URL, contact details and socials live in [`src/lib/site.ts`](src/lib/site.ts).
 - **Accessible and responsive.** Semantic landmarks, labelled controls, visible focus rings, reduced-motion support, and layouts from 360 px phones to wide desktops.
 
@@ -27,11 +27,9 @@ Cologne is a marketing site for a fictional travel app. It's a complete, respons
 
 | Route | Contents |
 | --- | --- |
-| `/` | Hero, two feature splits, promo video, feature showcase, logo cloud, screen gallery, testimonials, CTA, press, newsletter |
-| `/how-it-works` | Page hero, four steps, reviews showcase, testimonials, logo cloud, CTA |
+| `/` | Hero, two feature splits, how it works (`#how-it-works`), promo video, feature showcase, logo cloud, screen gallery, testimonials, CTA, press (`#press`), FAQ & Support (`#faq`), newsletter |
 | `/press` | All press / blog posts |
 | `/press/[slug]` | Article page with related posts (statically generated) |
-| `/faq` | FAQ & Support accordion |
 | `/contact` | Contact form |
 | `/privacy`, `/terms` | Legal page layout with placeholder copy |
 
@@ -62,6 +60,8 @@ Open [http://localhost:3000](http://localhost:3000).
 ├── registry/screenshots.ts    empty screenshot map shipped to registry installs
 ├── public/
 │   ├── images/hero.jpg        hero and page-hero photo
+│   ├── images/press/          press cover photos (one per post slug)
+│   ├── images/people/         testimonial portraits
 │   ├── screens/               app screenshots shown in the phone mockups
 │   ├── models/                iPhone 3D model (GLB) for the mockups
 │   ├── logo.svg               the Cologne mark
@@ -99,6 +99,8 @@ export const siteConfig = {
   // nav, legal, contact, socials …
 }
 ```
+
+Nav links written as `/#section` (How it works, The Press, FAQ & Support) scroll to that section of the landing page from any page, and the header underlines the section you're reading. Plain paths such as `/contact` open their own page. The old `/how-it-works` and `/faq` URLs redirect to their sections (see [`next.config.ts`](next.config.ts)).
 
 To show Safari's Smart App Banner, uncomment `itunes.appId` in [`src/app/layout.tsx`](src/app/layout.tsx).
 
@@ -182,7 +184,7 @@ Press posts live in [`src/lib/press.ts`](src/lib/press.ts). Replace the array wi
 
   On load, the open animation runs when a phone first enters the viewport, and the page-turn follows its position on screen as you scroll. Both are disabled when the visitor prefers reduced motion. The clay fallback does the scroll page-turn with CSS scroll-driven animations (Chrome, Edge, Safari 26+), which track the nearest scroll container, so wrap phones in `overflow-clip` rather than `overflow-hidden`.
 
-- **Photos:** `<Hero image="/images/hero.jpg" />` and `<PageHero image="…" />` take a photo; omit `image` to fall back to the illustration. Press cards and banners use `<Scenery variant="alpine" />`, and the coded app screens use `<ResortScene variant="deck" />` for hotel photos. Replace either with `next/image`.
+- **Photos:** `<Hero image="/images/hero.jpg" />`, `<HowItWorks image="/images/how-it-works.jpg" />`, `<Cta image="/images/cta.jpg" />` and `<PageHero image="…" />` take a photo; omit `image` to fall back to the illustration. Press posts take an `image` (and `imageAlt`) in `src/lib/press.ts`, and testimonials take an `avatar`; without them, press cards fall back to their `scene` illustration and avatars to initials. The sample press and portrait photos are from [Unsplash](https://unsplash.com/license) — swap them for your own before launch, since the portraits are stock models, not real users. Banners use `<Scenery variant="alpine" />`, and the coded app screens use `<ResortScene variant="deck" />` for hotel photos; replace either with `next/image`.
 
 ### 7. Forms
 
@@ -212,13 +214,14 @@ Dark colors live under `.dark` in [`globals.css`](src/app/globals.css). [`next-t
 ```tsx
 <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
   {children}
-  <ThemeToggle />
+  <ScrollToTop />
 </ThemeProvider>
 ```
 
 - The site follows the visitor's system setting until they use the toggle, then remembers their choice.
-- To open in light mode for everyone, set `defaultTheme="light"`. To drop dark mode entirely, remove `<ThemeToggle />` and set `forcedTheme="light"`.
-- [`<ThemeToggle />`](src/components/cologne/theme-toggle.tsx) is a 36 px round button fixed 16 px (24 px from `sm`) from the bottom-right corner, so it stays put while the page scrolls. Pass `className` to move it, for example to the bottom-left: `className="right-auto left-4 sm:right-auto sm:left-6"`.
+- To open in light mode for everyone, set `defaultTheme="light"`. To drop dark mode entirely, remove `<ThemeToggle />` from [`site-header.tsx`](src/components/cologne/site-header.tsx) and set `forcedTheme="light"`.
+- [`<ThemeToggle />`](src/components/cologne/theme-toggle.tsx) is a 36 px round button in the header, just before the Download pill. It turns white over the dark hero, like the rest of the header.
+- [`<ScrollToTop />`](src/components/cologne/scroll-to-top.tsx) is a 36 px round back-to-top button fixed 16 px (24 px from `sm`) from the bottom-right corner. It fades in once the page has scrolled 400 px (change it with `threshold`) and scrolls smoothly unless the visitor prefers reduced motion. Pass `className` to move it, for example to the bottom-left: `className="right-auto left-4 sm:right-auto sm:left-6"`.
 
 ## Using the shadcn registry
 
@@ -266,7 +269,7 @@ npx shadcn@latest add @cologne/cologne
 
 Dependencies (shadcn/ui primitives, the site config, other Cologne components) are resolved for you. Files are written to `components/cologne/`, `lib/site.ts` and `lib/press.ts` (under `src/` if the project uses one).
 
-Your own `app/layout.tsx` isn't overwritten, so for dark mode add `@cologne/theme-toggle` (the full template includes it), then wrap the body in `<ThemeProvider>`, render `<ThemeToggle />` inside it, and add `suppressHydrationWarning` to `<html>`, as shown in [Dark mode](#9-dark-mode).
+Your own `app/layout.tsx` isn't overwritten, so for dark mode wrap the body in `<ThemeProvider>` (it comes with `@cologne/theme-toggle`, which `site-header` installs) and add `suppressHydrationWarning` to `<html>`. For the back-to-top button, add `@cologne/scroll-to-top` and render `<ScrollToTop />` inside the provider, as shown in [Dark mode](#9-dark-mode).
 
 ### Registry items
 
@@ -286,18 +289,19 @@ Your own `app/layout.tsx` isn't overwritten, so for dark mode add `@cologne/them
 | `logo-cloud` | block | "As featured in" strip |
 | `screen-gallery` | block | Carousel of app screens |
 | `testimonials` | block | Three quote cards |
-| `cta` | block | Night-sky download banner |
+| `cta` | block | Download banner over a photo or the night-sky scenery |
 | `press-grid` | block | Press / blog cards |
 | `newsletter` | block | Email sign-up |
 | `faq` | block | Accordion FAQ |
 | `contact-form` | block | Contact form |
-| `how-it-works` | block | Four numbered steps |
+| `how-it-works` | block | Four numbered steps, optionally over a photo |
 | `page-hero` | block | Banner for inner pages |
 | `legal-page` | block | Layout for privacy and terms |
 | `logo` | component | Mark, wordmark, app icon |
 | `pill-button` | component | Brand pill button on top of shadcn/ui `Button` |
 | `app-store-button` | component | iOS download button |
-| `theme-toggle` | component | Floating light/dark switch and the next-themes `ThemeProvider` |
+| `theme-toggle` | component | Header light/dark switch and the next-themes `ThemeProvider` |
+| `scroll-to-top` | component | Floating back-to-top button |
 | `section-heading` | component | Eyebrow, title, rule, description |
 | `phone-mockup` | component | iPhone mockup with book-style motion: 3D model with a screenshot, clay phone otherwise |
 | `phone-3d` | component | Real iPhone model (three.js) sharing one WebGL canvas |

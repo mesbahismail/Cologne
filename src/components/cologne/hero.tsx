@@ -7,7 +7,9 @@ import { AppPhone } from "@/components/cologne/app-screens"
 import { AppStoreButton } from "@/components/cologne/app-store-button"
 import { AppIcon } from "@/components/cologne/logo"
 import { PillButton } from "@/components/cologne/pill-button"
+import { Reveal } from "@/components/cologne/reveal"
 import { Scenery } from "@/components/cologne/scenery"
+import { ScrollCue } from "@/components/cologne/scroll-cue"
 import { Eyebrow } from "@/components/cologne/section-heading"
 
 /**
@@ -68,40 +70,39 @@ export function Hero({
         </div>
 
         <div className="flex flex-col items-start gap-6 lg:pl-6">
-          <AppIcon className="size-16 sm:size-[72px]" />
-          <Eyebrow tone="inverted">{eyebrow}</Eyebrow>
-          <h1 className="font-heading text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[56px]">
+          <Reveal variant="up">
+            <AppIcon className="size-16 sm:size-[72px]" />
+          </Reveal>
+          <Reveal delay={100}>
+            <Eyebrow tone="inverted">{eyebrow}</Eyebrow>
+          </Reveal>
+          <Reveal
+            as="h1"
+            variant="words"
+            delay={150}
+            className="font-heading text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[56px]"
+          >
             {title}
-          </h1>
-          <p className="max-w-md text-base leading-relaxed text-white/75">{description}</p>
-          <div className="flex flex-wrap gap-3 pt-2">
+          </Reveal>
+          <Reveal as="p" delay={450} className="max-w-md text-base leading-relaxed text-white/75">
+            {description}
+          </Reveal>
+          <Reveal variant="up" delay={600} className="flex flex-wrap gap-3 pt-2">
             <AppStoreButton tone="light" />
             <PillButton asChild tone="glass">
-              <Link href="/how-it-works">
+              <Link href="/#how-it-works">
                 How it works
                 <ChevronRight aria-hidden="true" />
               </Link>
             </PillButton>
-          </div>
-          <p className="text-xs text-white/60">
+          </Reveal>
+          <Reveal as="p" delay={700} className="text-xs text-white/60">
             Free on {siteConfig.platform} · Requires {siteConfig.minimumOs} or later
-          </p>
+          </Reveal>
         </div>
       </div>
 
-      {/* Scroll cue: a circle hanging from a line as long as the circle is tall. */}
-      <a
-        href={`#${nextSectionId}`}
-        className="group mx-auto flex flex-col items-center gap-3 pt-4 text-[11px] font-medium tracking-[0.2em] text-white/70 uppercase transition-colors hover:text-white"
-      >
-        <span
-          aria-hidden="true"
-          className="relative size-8 rounded-full border border-white/40 transition-colors group-hover:border-white/70"
-        >
-          <span className="absolute bottom-1/2 left-1/2 h-8 w-px -translate-x-1/2 bg-white/40 transition-colors group-hover:bg-white/70" />
-        </span>
-        Scroll to explore
-      </a>
+      <ScrollCue href={`#${nextSectionId}`} />
       {/* Keeps the cue above the light part of the fade so the white text stays readable. */}
       <div aria-hidden="true" className="h-44 sm:h-60" />
     </section>

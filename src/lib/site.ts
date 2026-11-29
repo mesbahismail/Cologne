@@ -28,11 +28,15 @@ export const siteConfig = {
   /** Link opened by the play button in the video banner. */
   promoVideoUrl: "https://www.youtube.com/",
 
+  /**
+   * Main navigation. `/#id` links scroll to that section of the landing page
+   * (from any page); plain paths, like Contact, open their own page.
+   */
   nav: [
     { title: "Explore", href: "/" },
-    { title: "How it works", href: "/how-it-works" },
-    { title: "The Press", href: "/press" },
-    { title: "FAQ & Support", href: "/faq" },
+    { title: "How it works", href: "/#how-it-works" },
+    { title: "The Press", href: "/#press" },
+    { title: "FAQ & Support", href: "/#faq" },
     { title: "Contact", href: "/contact" },
   ] satisfies NavItem[],
 
@@ -46,6 +50,9 @@ export const siteConfig = {
     email: "hello@example.com",
     address: ["Example Street 1", "50667 Cologne, Germany"],
   },
+
+  /** Studio credited in the footer ("Made with love by …"). */
+  madeBy: "Mesbah Lab",
 
   socials: {
     x: "https://x.com/",

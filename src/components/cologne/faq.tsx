@@ -42,6 +42,7 @@ const defaultFaqs: FaqItem[] = [
 ]
 
 export function Faq({
+  id,
   title = "FAQ & Support",
   description = "Quick answers to the questions we hear most.",
   items = defaultFaqs,
@@ -49,6 +50,7 @@ export function Faq({
   contactHref = "/contact",
   className,
 }: {
+  id?: string
   title?: string
   description?: string
   items?: FaqItem[]
@@ -57,7 +59,7 @@ export function Faq({
   className?: string
 }) {
   return (
-    <section className={cn("py-20 sm:py-24", className)}>
+    <section id={id} className={cn("scroll-mt-20 py-20 sm:py-24", className)}>
       <div className="mx-auto max-w-2xl px-4 sm:px-6">
         <SectionHeading
           align="center"

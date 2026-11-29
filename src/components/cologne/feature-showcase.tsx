@@ -8,6 +8,8 @@ import {
 
 import { cn } from "@/lib/utils"
 import { AppPhone, type ScreenName } from "@/components/cologne/app-screens"
+import { OrbitRing } from "@/components/cologne/orbit-ring"
+import { Reveal } from "@/components/cologne/reveal"
 import { SectionHeading } from "@/components/cologne/section-heading"
 
 export type ShowcaseFeature = {
@@ -44,8 +46,9 @@ const defaultFeatures: ShowcaseFeature[] = [
 ]
 
 /**
- * A phone in the middle with four features around it
- * (two on each side on desktop, stacked on mobile).
+ * A phone in the middle with four features around it (two on each side on
+ * desktop, stacked on mobile). On desktop a dashed circle behind the phone
+ * runs through all four icons.
  */
 export function FeatureShowcase({
   id,
@@ -77,18 +80,19 @@ export function FeatureShowcase({
           description={description}
         />
 
-        <div className="mt-16 grid items-center gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
+        <div className="relative isolate mt-16 grid items-center gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
+          <OrbitRing />
           <div className="flex justify-center lg:order-2">
             <AppPhone screen={screen} frame="white" tilt={-20} tiltX={6} className="w-56 sm:w-64" />
           </div>
           <ul className="grid gap-10 sm:grid-cols-2 lg:order-1 lg:grid-cols-1 lg:gap-16">
-            {left.map((feature) => (
-              <FeatureItem key={feature.title} feature={feature} side="left" />
+            {left.map((feature, i) => (
+              <FeatureItem key={feature.title} feature={feature} side="left" delay={i * 150} />
             ))}
           </ul>
           <ul className="grid gap-10 sm:grid-cols-2 lg:order-3 lg:grid-cols-1 lg:gap-16">
-            {right.map((feature) => (
-              <FeatureItem key={feature.title} feature={feature} side="right" />
+            {right.map((feature, i) => (
+              <FeatureItem key={feature.title} feature={feature} side="right" delay={i * 150 + 75} />
             ))}
           </ul>
         </div>
@@ -100,26 +104,36 @@ export function FeatureShowcase({
 function FeatureItem({
   feature,
   side,
+  delay = 0,
 }: {
   feature: ShowcaseFeature
   side: "left" | "right"
+  delay?: number
 }) {
   const Icon = feature.icon
   return (
     <li
       className={cn(
-        "flex gap-4",
-        side === "left" && "lg:flex-row-reverse lg:text-right"
+        "flex flex-col items-start gap-5",
+        side === "left" && "lg:items-end lg:text-right"
       )}
     >
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-card text-primary shadow-soft ring-1 ring-brand/30">
-        <Icon className="size-5" aria-hidden="true" />
-      </span>
+      {/* Above the orbit ring, so the ring runs behind each icon. */}
+      <Reveal variant="up" delay={delay} className="relative z-10">
+        <span
+          data-orbit-icon
+          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-card text-primary shadow-soft ring-1 ring-brand/30"
+        >
+          <Icon className="size-5" aria-hidden="true" />
+        </span>
+      </Reveal>
       <div>
-        <h3 className="font-semibold text-foreground">{feature.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        <Reveal as="h3" delay={delay + 120} className="font-semibold text-foreground">
+          {feature.title}
+        </Reveal>
+        <Reveal as="p" delay={delay + 220} className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {feature.description}
-        </p>
+        </Reveal>
       </div>
     </li>
   )

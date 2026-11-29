@@ -5,7 +5,9 @@ import {
   PhonePair,
   TiltedPhones,
 } from "@/components/cologne/feature-split"
+import { Faq } from "@/components/cologne/faq"
 import { Hero } from "@/components/cologne/hero"
+import { HowItWorks } from "@/components/cologne/how-it-works"
 import { LogoCloud } from "@/components/cologne/logo-cloud"
 import { Newsletter } from "@/components/cologne/newsletter"
 import { PressGrid } from "@/components/cologne/press-grid"
@@ -27,7 +29,7 @@ export default function HomePage() {
           eyebrow="Built for the road"
           title="An app specially designed for travelers"
           description="Cologne keeps stays, routes and shared costs together, so you spend less time planning and more time going places."
-          cta={{ label: "How it works", href: "/how-it-works" }}
+          cta={{ label: "How it works", href: "/#how-it-works" }}
           media={<TiltedPhones front="search" back="hotel" />}
         />
 
@@ -36,12 +38,15 @@ export default function HomePage() {
           eyebrow="Stays you'll love"
           title="Find the right place anywhere you go"
           description="Hand-picked hotels, apartments and hostels with honest reviews, live prices and the fastest route to get there."
-          cta={{ label: "Read more", href: "/press/fastest-route-between-cities" }}
+          download
           media={<PhonePair left="details" right="reviews" />}
           className="pt-0 sm:pt-0"
         />
 
-        <VideoBanner />
+        {/* The nav's "/#…" links scroll to the sections with these ids. */}
+        <HowItWorks id="how-it-works" image="/images/how-it-works.jpg" />
+
+        <VideoBanner image="/images/video.jpg" />
 
         <FeatureShowcase />
 
@@ -51,9 +56,11 @@ export default function HomePage() {
 
         <Testimonials />
 
-        <Cta />
+        <Cta image="/images/cta.jpg" />
 
-        <PressGrid limit={3} />
+        <PressGrid id="press" limit={3} />
+
+        <Faq id="faq" className="bg-muted/60" />
 
         <Newsletter />
       </main>
